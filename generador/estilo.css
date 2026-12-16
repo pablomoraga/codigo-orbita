@@ -63,7 +63,9 @@ main p,main li{max-width:80ch}
 .hero h1{font:800 clamp(2.8rem,7vw,5rem)/.98 system-ui,sans-serif;letter-spacing:-.035em;margin:.12em 0 .28em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.4)}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#bfe3ff,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{font:700 13.5px/1.2 var(--mono);display:inline-block;background:rgba(10,30,70,.7);border:1px solid rgba(150,200,255,.35);color:#cfe7ff;padding:8px 12px;border-radius:8px;margin:0 0 14px}
-.lead{font-size:1.18rem;max-width:620px;color:#e3eeff}
+.lead{font-size:1.12rem;max-width:620px;color:#e3eeff;margin:.6em 0}
+.creditos{font:700 12.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9fc4f2;margin:16px 0 18px;padding-top:12px;border-top:1px solid rgba(150,200,255,.25)}
+.creditos b{color:#fff}
 .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#3f8cf0,#1f63c6);color:#fff;font:700 14px var(--mono);padding:12px 18px;border-radius:11px;text-decoration:none;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(31,99,198,.45);margin:6px 6px 0 0}
 .btn2{background:rgba(255,255,255,.1);box-shadow:none}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
