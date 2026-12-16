@@ -1,0 +1,40 @@
+CÓDIGO ÓRBITA · Material completo del taller
+Club Robótica Granada · ESERO Spain · ESA · Parque de las Ciencias de Granada (Open Lab)
+30–40 minutos · hasta 6 equipos con un adulto · 6 radiobalizas + 2 estaciones OMEGA
+
+01_Documentos
+  codigo-orbita-cuadernos-de-mision.pdf   Un cuaderno de 4 páginas por equipo (equipos 1 a 6).
+                                          Imprimir A4 a doble cara y grapar (2 hojas por equipo).
+  codigo-orbita-chuleta-del-monitor.pdf   Soluciones, rutas, OMEGA, averías y plan B. Una copia por monitor.
+                                          NO enseñar a los equipos.
+  codigo-orbita-guia-responsables.pdf     Guía completa del taller (.md editable al lado).
+
+02_Infografias
+  codigo-orbita-ficha-tecnica.jpg         Conexiones, pines, radio, numeración, rutas y OMEGA.
+  codigo-orbita-infografia.jpg            Presentación del taller.
+
+03_Simulador
+  codigo-orbita-simulador.html            Consola de Control de Misión. Chrome o Edge, funciona sin internet.
+                                          Panel del monitor: Ctrl+Mayús+M o triple clic en «ESA».
+
+04_Programas_microbit                     Arrastrar cada .hex a la unidad MICROBIT de su placa.
+  baliza-alfa … baliza-zeta               MB-01 a MB-06 (las 6 balizas)
+  omega                                   MB-07 y MB-08 (las 2 estaciones OMEGA llevan el mismo).
+                                          OMEGA no usa la radio: solo comprueba las conexiones de las 8 bornas.
+  brujula-equipo1 … brujula-equipo6       MB-09 a MB-14 (MB-15 = repuesto, con el hex del equipo que falle)
+  base                                    MB-16 (opcional, por USB en el ordenador de la consola)
+  codigo_fuente                           Programas MakeCode (JavaScript). baliza.ts tiene los datos de ALFA
+                                          y brujula.ts los del equipo 1; los demás solo cambian esas líneas.
+
+05_Impresion3D
+  balizas            Una bandeja por baliza: marco LCD, marco de la ranura, anillo del pulsador y placa.
+  brujula_satelite   Carcasa mini satélite: cuerpo + tapa (igual para todos). «prueba»: solo el frontal,
+                     para comprobar el ajuste de la micro:bit antes de imprimir el cuerpo.
+                     Abrir el .scad con logo_crg.scad en la misma carpeta.
+  omega              Tapas para la caja estanca de 140 × 105 mm: 8 bornas y marco de la LCD.
+  insignia           Diseño editable de la insignia (OpenSCAD).
+
+Solución rápida (orden del manual de vuelo):
+  eei.ENERGIA(100); eei.ORIENTAR(90); eei.IMPULSO(3); eei.ALTITUD(415);
+  eei.VELOCIDAD(28); eei.VUELTAS(16); eei.ANTENA(5);
+OMEGA: verde→azul · rojo→amarillo · amarillo→verde · azul→rojo
