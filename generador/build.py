@@ -317,8 +317,8 @@ pagina('impresion-3d.html',
  + '<div class="galeria">' + fig('img/piezas/sat_prueba.jpg', 'Pieza de prueba', 'Pieza de prueba: solo el frontal, para comprobar el ajuste.')
  + fig('img/piezas/sat_tapa_int.jpg', 'Interior de la tapa', 'Interior de la tapa: cuna del portapilas y postes.')+ '</div>'
  + ol(['Imprime <code>satelite_prueba.stl</code> y prueba tu micro:bit. Si entra muy dura o queda floja, ajusta el parámetro <code>RIB_I</code> del <code>.scad</code>.',
-       'Imprime <code>satelite_cuerpo.stl</code> con el frontal sobre la cama.',
-       'Imprime <code>satelite_tapa.stl</code>. El texto y el logo van grabados 0,4 mm.',
+       'Imprime <code>satelite_cuerpo.stl</code> y <code>satelite_tapa.stl</code> tal como vienen orientados en el archivo.',
+       'El texto y el logo de la tapa van grabados 0,4 mm.',
        'Cierra con 4 tornillos M3 × 10.'])
  + caja('idea', P('Para que el grabado de la tapa salga limpio, en el laminador activad «puentes» y reducid un poco la velocidad de la primera capa. '
                   'El <code>.scad</code> necesita <code>logo_crg.scad</code> en la misma carpeta.'))
@@ -326,7 +326,7 @@ pagina('impresion-3d.html',
  + dl(DL + '05_Impresion3D/brujula_satelite/satelite_prueba.stl', 'Pieza de prueba', 'STL') + dl(DL + '05_Impresion3D/brujula_satelite/satelite_brujula.scad', 'Diseño editable', 'OpenSCAD')
  + dl(DL + '05_Impresion3D/brujula_satelite/logo_crg.scad', 'Logo del club', 'OpenSCAD') + '</div>'
  + h2('Tapas de la estación OMEGA')
- + '<div class="galeria">' + fig('img/piezas/omega_bornas.jpg', 'Tapa de 8 bornas', 'Consola de 8 bornas (104 × 44 × 3 mm, agujeros de 7,7 mm).')
+ + '<div class="galeria">' + fig('img/piezas/omega_bornas.jpg', 'Tapa de 8 bornas', 'Consola de 8 bornas (104 × 44 × 3 mm): agujeros de 7,7 mm para bornas de 7,5 mm.')
  + fig('img/piezas/omega_lcd.jpg', 'Marco de la LCD', 'Marco de la LCD con «esero» (84 × 42 × 3 mm).') + '</div>'
  + '<div class="descargas">' + dl(DL + '05_Impresion3D/omega/omega_tapa_bornas.stl', 'Tapa de bornas', 'STL') + dl(DL + '05_Impresion3D/omega/omega_tapa_lcd.stl', 'Marco de la LCD', 'STL')
  + dl(DL + '05_Impresion3D/omega/tapas_omega.scad', 'Diseño editable', 'OpenSCAD') + dl(DL + '05_Impresion3D/insignia/insignia.scad', 'Insignia de la misión', 'OpenSCAD') + '</div>'
