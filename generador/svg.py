@@ -108,7 +108,7 @@ def flujo():
 def circuito():
     import math
     cx, cy, R = 300, 240, 150
-    s = ('<svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuito de las 6 balizas y Open Lab">'
+    s = ('<svg viewBox="-70 0 740 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuito de las 6 balizas y Open Lab">'
          '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#5aa9ff" stroke-width="2" stroke-dasharray="6 8"/>' % (cx, cy, R))
     pts = []
     for i, k in enumerate(CIRCUITO):

@@ -80,6 +80,11 @@ pagina('mision.html',
  'que devuelve la Estación Espacial Internacional (EEI) a su órbita.</p>'
  '<div class="ficha"><span class="chip chip-b">%s %s</span><span class="chip">Hasta %d equipos</span><span class="chip">De 7 a 13 años con un adulto</span>'
  '<span class="chip">Parque de las Ciencias · Open Lab</span></div>' % (icon('reloj', 14), DURACION, MAX_EQUIPOS)
+ + h2('Vídeo de inicio: la transmisión')
+ + P('Para arrancar el taller, el monitor anuncia que la actividad prevista no se va a poder hacer: la tripulación de la Estación Espacial acaba de enviar un mensaje urgente. Entonces se proyecta este vídeo (1 min).')
+ + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-transmision.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-transmision.mp4" type="video/mp4"></video><figcaption>Transmisión de emergencia desde la EEI. <a href="%s06_Videos/codigo-orbita-transmision.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
+ + caja('idea', P('Frase para presentarlo: <i>«Teníamos preparado otro taller, pero no va a poder ser: la tripulación de la Estación Espacial Internacional nos ha enviado un mensaje urgente. Escuchad…»</i> '
+                  'El mensaje lo firma la tripulación, sin nombre: mejor no atribuirlo a un astronauta real.'))
  + h2('La historia')
  + P('Una tormenta solar ha borrado el programa que controla la órbita de la EEI y la estación va perdiendo altura. Antes de quedarse a oscuras, '
      'la tripulación partió el programa de rescate en <b>7 fragmentos</b> y los envió por radio a la Tierra: <b>seis</b> llegaron a radiobalizas de '
@@ -105,6 +110,9 @@ pagina('mision.html',
    '<div>%s<h3>Circuitos</h3><p>En OMEGA, un cable cierra un circuito y la micro:bit lo detecta. Deducción con pistas, sin adivinar.</p></div>'
    '<div>%s<h3>La EEI</h3><p>Cada baliza trae un dato real del espacio: altura, velocidad, ejercicio de los astronautas, trajes…</p></div></div>' % (
        icon('antena', 26), icon('consola', 26), icon('chip', 26), icon('globo', 26))
+ + h2('Vídeo de cierre: misión cumplida')
+ + P('Cuando el último equipo ha devuelto la EEI a su órbita en la consola, se proyecta el vídeo de cierre (48 s): la estación confirma el programa, recupera altitud y la tripulación da las gracias al equipo de rescate.')
+ + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-mision-cumplida.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-mision-cumplida.mp4" type="video/mp4"></video><figcaption>Enlace restablecido: misión cumplida. <a href="%s06_Videos/codigo-orbita-mision-cumplida.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
  + caja('sabias', P('La EEI vuela a unos 400 km de altura y a unos 28 000 km/h: por eso da unas 16 vueltas a la Tierra cada día. '
                     'Esos números reales son precisamente algunos de los fragmentos del programa (ALTITUD, VELOCIDAD, VUELTAS).'))
 )
@@ -130,11 +138,11 @@ pagina('funcionamiento.html',
  + h2('Cronograma')
  + figsvg(svg.cronograma(), '', oscura=False)
  + tabla(['Minutos', 'Dónde', 'Qué pasa'], [
-     ['0–4', 'Open Lab', 'Alarma en la consola, historia, puestos y entrega de kits'],
+     ['0–4', 'Open Lab', 'Vídeo de la transmisión (1 min), puestos y entrega de kits'],
      ['4–26', 'Parque', '6 balizas, unos 3–4 min cada una contando el camino'],
      ['26–31', 'Open Lab', 'Estación OMEGA (2 estaciones)'],
      ['31–38', 'Open Lab', 'Consola: programa, la EEI vuelve a su órbita, mensaje y certificado'],
-     ['38–40', 'Open Lab', 'Sellos, insignia y devolución de la brújula']])
+     ['38–40', 'Open Lab', 'Vídeo «Misión cumplida», sellos, insignia y devolución de la brújula']])
  + caja('monitor', P('El tiempo es ajustado. <b>Salidas escalonadas de 1–2 min</b> evitan colas en OMEGA y en la consola. '
                      'A los 25 min, el monitor de ruta envía al Open Lab a los equipos retrasados y les dicta los fragmentos que falten.'))
 )
@@ -411,6 +419,8 @@ pagina('descargas.html',
  + dl(DL + '01_Documentos/codigo-orbita-guia-responsables.md', 'Guía (editable)', 'Markdown') + '</div>'
  + h2('Infografías')
  + '<div class="galeria">' + fig('img/docs/codigo-orbita-infografia.jpg', 'Infografía del taller', 'Infografía de presentación.') + fig('img/docs/codigo-orbita-ficha-tecnica.jpg', 'Ficha técnica', 'Ficha técnica: conexiones, pines, radio, numeración y rutas.') + '</div>'
+ + h2('Vídeos')
+ + '<div class="descargas">' + dl(DL + '06_Videos/codigo-orbita-transmision.mp4', 'Vídeo de inicio: la transmisión', '1 min · 1280×720') + dl(DL + '06_Videos/codigo-orbita-mision-cumplida.mp4', 'Vídeo de cierre: misión cumplida', '48 s · 1280×720') + '</div>'
  + h2('Consola')
  + '<div class="descargas">' + dl(DL + '03_Simulador/codigo-orbita-simulador.html', 'Consola de Control de Misión', 'Funciona sin Internet · Chrome o Edge') + '</div>'
  + h2('Programas micro:bit')
@@ -435,7 +445,7 @@ def portada():
             'radiobalizas ocultas por el <b>Parque de las Ciencias de Granada</b>; el séptimo sigue atrapado tras una antena averiada. '
             'Solo los equipos de rescate, guiados por una brújula de radio micro:bit, pueden reunirlos y devolver la EEI a su órbita.</p>'
             '<p class="creditos">Una misión creada por el <b>Club Robótica Granada</b> para <b>ESERO Spain</b></p>'
-            '<a class="btn" href="mision.html">%s Empezar la misión</a><a class="btn btn2" href="%s" target="_blank" rel="noopener">%s Abrir la consola</a>'
+            '<a class="btn" href="mision.html">%s Empezar la misión</a><a class="btn btn2" href="presentar.html">▶ Presentar (Live)</a><a class="btn btn2" href="%s" target="_blank" rel="noopener">%s Abrir la consola</a>'
             '<div class="stats"><span><b>%s</b>minutos</span><span><b>6</b>radiobalizas</span><span><b>≤ %d</b>equipos</span><span><b>16</b>micro:bit</span></div></div>'
             '<div class="hero-art">%s</div></section>'
             '<section class="panel home-sec"><h2>Contenidos</h2><p>Todo lo necesario para volver a hacer el taller: la historia, cómo funciona cada pieza, los programas, las piezas 3D y los documentos.</p>'
@@ -447,14 +457,68 @@ def portada():
             ) % (CLUB, icon('cohete', 16), SIM, icon('externo', 16), DURACION.replace(' min', ''), MAX_EQUIPOS, svg.ventana(), cards,
                  icon('historia', 26), icon('cubo', 26), icon('equipo', 26))
 
+
+# ------------------------------------------------------------------ PRESENTAR (modo Live para proyectar, sin soluciones)
+def presentar():
+    rutas=''.join('<tr><td>Equipo %d</td><td>%s</td></tr>' % (q, ' → '.join(BALIZAS[k]['nombre'] for k in ruta(q))) for q in range(1, MAX_EQUIPOS + 1))
+    pistas=''.join('<li>%s</li>' % e(x) for x in PISTAS_OMEGA)
+    vid=lambda f,pos: '<video controls preload="metadata" playsinline poster="img/videos/%s"><source src="%s06_Videos/%s" type="video/mp4"></video>' % (pos, DL, f)
+    S=[
+     ('Inicio', '<div class="cols"><div><p class="kk">ESERO Spain · Club Robótica Granada</p><h1>Código <em>Órbita</em></h1><p class="tg">&gt; eei.estado = "FUERA DE ÓRBITA"</p><p class="big">Bienvenidos al Open Lab. En unos segundos empezamos…</p></div><div class="art">%s</div></div>' % svg.ventana()),
+     ('Transmisión', '<p class="kk">⚠ Mensaje urgente</p><h2>Transmisión entrante desde la EEI</h2>' + vid('codigo-orbita-transmision.mp4','poster-transmision.jpg')),
+     ('Misión', '<p class="kk">Vuestra misión</p><h2>Reunid los 7 fragmentos del programa</h2><div class="tres3"><div><b>6</b>radiobalizas escondidas por el Parque</div><div><b>1</b>fragmento atrapado en la estación OMEGA</div><div><b>7</b>líneas de código para devolver la EEI a su órbita</div></div><p class="big">Llevad siempre el cuaderno de misión: allí apuntáis cada fragmento.</p>'),
+     ('Brújula', '<p class="kk">Vuestro receptor de radio</p><h2>Cómo se usa la brújula</h2>' + svg.niveles() + '<ul class="big"><li>Más filas encendidas = más cerca de una baliza.</li><li>Cuando parpadean los 25 LED, estáis a 1 metro: <b>pulsad el botón grande</b>.</li><li>La pantalla muestra una <b>ORDEN</b> y un <b>NÚMERO</b>: apuntadlos.</li></ul>'),
+     ('Recorrido', '<p class="kk">El circuito</p><h2>Cada equipo empieza en una baliza distinta</h2><div class="cols"><div class="art">%s</div><table>%s</table></div>' % (svg.circuito(), rutas)),
+     ('Puestos', '<p class="kk">A bordo</p><h2>Puestos de la tripulación</h2><div class="tres3"><div><b>Radar</b>lleva la brújula y guía</div><div><b>Comandante</b>apunta los fragmentos</div><div><b>Ingeniería</b>conecta los cables de OMEGA</div><div><b>Comunicaciones</b>escribe el programa</div></div><p class="big">Os turnáis en cada baliza. El adulto acompaña y cuida el ritmo.</p>'),
+     ('Normas', '<p class="kk">Normas de vuelo</p><h2>Antes de salir</h2><ul class="big"><li>Caminad sin correr y siempre con vuestro adulto.</li><li>De las balizas solo se toca el botón grande.</li><li>Hablad bajito: el museo es de todos.</li><li>Seguid el orden de vuestro cuaderno.</li><li>Tenéis unos 22 minutos para las 6 balizas. ¡Suerte!</li></ul>'),
+     ('OMEGA', '<p class="kk">De vuelta al Open Lab</p><h2>Estación OMEGA: reparad la antena</h2><div class="cols"><div class="art">%s</div><div><p class="big">Unid cada borna de <b>arriba</b> con una de <b>abajo</b> usando los 4 cables.</p><ol class="big">%s</ol></div></div>' % (svg.bornas(False), pistas)),
+     ('Consola', '<p class="kk">Control de Misión</p><h2>Escribid el programa y transmitidlo</h2><ul class="big"><li>Escribid vuestro nombre y número de equipo.</li><li>Poned las 7 órdenes en el orden del <b>manual de vuelo</b> (página 4 del cuaderno).</li><li>Pulsad <b>Compilar y transmitir</b>. Si algo falla, la consola os dice qué línea revisar.</li></ul><p><a class="btn" href="%s" target="_blank" rel="noopener">Abrir la consola</a></p>' % SIM),
+     ('Cierre', '<p class="kk">✔ Enlace restablecido</p><h2>Mensaje de la tripulación</h2>' + vid('codigo-orbita-mision-cumplida.mp4','poster-mision-cumplida.jpg')),
+     ('Fin', '<div class="fin"><p class="kk" style="color:#4ee39a">Misión cumplida</p><h1>¡Gracias, equipo de <em>rescate</em>!</h1><p class="big">La EEI vuelve a estar en órbita. Recoged vuestros sellos y la insignia, y devolved la brújula.</p><p class="kk">Una misión creada por el Club Robótica Granada para ESERO Spain</p></div>'),
+    ]
+    secs=''.join('<section class="sl" data-t="%s">%s</section>' % (e(t), c) for t, c in S)
+    dots=''.join('<button title="%s"></button>' % e(t) for t, c in S)
+    return ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presentar · Código Órbita</title>'
+     '<link rel="stylesheet" href="estilo.css"><style>'
+     'body{overflow:hidden}.sl{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:4vh 7vw 12vh;color:#fff}.sl.on{display:flex;animation:ap .5s ease}'
+     '@keyframes ap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'
+     '.sl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,25,.72),rgba(3,8,25,.55) 60%,rgba(3,8,25,.75));z-index:-1}'
+     '.sl h1{font:800 clamp(3rem,8vw,7rem)/1 system-ui,sans-serif;letter-spacing:-.03em;margin:.1em 0 .3em;color:#fff}.sl h1 em{font-style:normal;background:linear-gradient(90deg,#bfe3ff,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}'
+     '.sl h2{font:800 clamp(2rem,4.2vw,3.6rem)/1.1 system-ui,sans-serif;color:#fff;margin:.1em 0 .6em;display:block}.sl h2::before{display:none}'
+     '.kk{font:700 clamp(.9rem,1.4vw,1.2rem) ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#7cc4ff;margin:0}'
+     '.tg{display:inline-block;font:700 1.2rem ui-monospace,monospace;background:rgba(10,30,70,.7);border:1px solid rgba(150,200,255,.35);padding:8px 14px;border-radius:9px;color:#cfe7ff}'
+     '.big{font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.45;color:#e3eeff;max-width:none}.big li{margin:.35em 0;max-width:none}.big b{color:#fff}'
+     '.cols{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.art svg{width:100%;height:auto;max-height:62vh}'
+     '.sl>svg{width:100%;max-height:30vh;margin:1vh 0}'
+     '.tres3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2vw;margin:2vh 0}.tres3>div{background:rgba(10,26,58,.75);border:1px solid rgba(150,200,255,.35);border-radius:18px;padding:2.4vh 1.6vw;font-size:clamp(1rem,1.6vw,1.4rem);color:#cfe2ff}'
+     '.tres3 b{display:block;font:800 clamp(1.6rem,3.4vw,3rem)/1.1 system-ui,sans-serif;color:#fff;margin-bottom:6px}'
+     '.sl table{font-size:clamp(1rem,1.6vw,1.4rem);background:rgba(10,26,58,.75);border-radius:14px;overflow:hidden}.sl td:first-child{white-space:nowrap;color:#7cc4ff;font-weight:700}.sl td{color:#e3eeff;border-top:1px solid rgba(150,200,255,.2);background:none!important;padding:10px 16px}'
+     '.sl video{width:min(100%,150vh);max-height:68vh;border-radius:14px;border:1px solid rgba(150,200,255,.4);background:#000;align-self:center}'
+     '.fin{text-align:center}.fin .big{margin:0 auto 3vh}'
+     '.barra{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:12px 22px;background:rgba(3,8,25,.78);border-top:1px solid rgba(150,200,255,.2);z-index:5;color:#cfe2ff;font:600 14px ui-monospace,monospace}'
+     '.barra button{background:rgba(90,169,255,.18);border:1px solid rgba(150,200,255,.4);color:#fff;border-radius:8px;padding:8px 14px;font:700 14px ui-monospace,monospace;cursor:pointer}'
+     '.dots{display:flex;gap:6px;margin:0 auto}.dots button{width:12px;height:12px;padding:0;border-radius:50%;background:rgba(255,255,255,.25)}.dots button.on{background:#5aa9ff}'
+     '.barra a{color:#9fc4f2}@media (max-width:800px){.cols{grid-template-columns:1fr}}'
+     '</style></head><body><div class="cielo"></div>__SECS__'
+     '<nav class="barra"><a href="index.html">✕ Salir</a><button id="prev">◀</button><span id="tit"></span><div class="dots">__DOTS__</div><button id="next">▶</button><button id="fs">⛶ Pantalla completa</button></nav>'
+     '<script>const sl=[...document.querySelectorAll(".sl")],dt=[...document.querySelectorAll(".dots button")];let i=0;'
+     'function go(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,k)=>{s.classList.toggle("on",k===i);if(k!==i)s.querySelectorAll("video").forEach(v=>v.pause())});'
+     'dt.forEach((d,k)=>d.classList.toggle("on",k===i));document.getElementById("tit").textContent=(i+1)+"/"+sl.length+" · "+sl[i].dataset.t;history.replaceState(null,"","#"+(i+1))}'
+     'document.getElementById("prev").onclick=()=>go(i-1);document.getElementById("next").onclick=()=>go(i+1);dt.forEach((d,k)=>d.onclick=()=>go(k));'
+     'document.getElementById("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};'
+     'addEventListener("keydown",ev=>{if(ev.target.tagName==="VIDEO")return;if(["ArrowRight","PageDown"," "].includes(ev.key)){ev.preventDefault();go(i+1)}if(["ArrowLeft","PageUp"].includes(ev.key))go(i-1);if(ev.key==="f")document.getElementById("fs").click()});'
+     'go((parseInt(location.hash.slice(1))||1)-1);</script></body></html>') .replace('__SECS__', secs).replace('__DOTS__', dots)
+
 # ------------------------------------------------------------------ plantilla
 def plantilla(titulo, cuerpo, actual=None, desc=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (f, ' class="on"' if f == actual else '', e(t if len(t) < 16 else t.split()[0])) for f, n, t, ic, d in SECCIONES)
+    nav += '<a href="presentar.html" style="background:linear-gradient(180deg,#3f8cf0,#1f63c6);color:#fff">▶ Presentar</a>'
     if actual:
         side = '<p class="side-t">Misión</p><a href="index.html"><span class="n">⌂</span>Inicio</a>'
         for f, n, t, ic, d in SECCIONES:
             if f == 'soluciones.html': side += '<div class="sep"></div>'
             side += '<a href="%s" class="%s%s"><span class="n">%s</span>%s</a>' % (f, 'on' if f == actual else '', ' secreto' if f == 'soluciones.html' else '', n, e(t))
+        side += '<div class="sep"></div><a href="presentar.html"><span class="n">▶</span>Presentar (Live)</a>'
         heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
         if heads:
             side += '<div class="toc"><p class="side-t">En esta página</p>' + ''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', h)) for i, h in heads) + '</div>'
@@ -496,6 +560,7 @@ def construir():
     def w(name, s): open(os.path.join(SALIDA, name), 'w', encoding='utf-8').write(s)
     w('index.html', plantilla('Código Órbita · Club Robótica Granada', portada(), None,
                               'Taller del Club Robótica Granada: radiobalizas, brújulas micro:bit y programación para rescatar la EEI.'))
+    w('presentar.html', presentar())
     for f, n, t, ic, d in SECCIONES:
         w(f, plantilla('%s · Código Órbita' % t, CONTENIDO[f], f, d))
     print('Web generada en', os.path.normpath(SALIDA), '·', len(SECCIONES) + 1, 'páginas')

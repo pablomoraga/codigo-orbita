@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+#bg{position:absolute;inset:-60px;background:url(fondo.jpg) center bottom/cover;transform-origin:50% 80%}
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(2,6,18,.35),rgba(2,6,18,.85))}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,30,40,0),rgba(255,30,40,.45));opacity:0}
+#flare{position:absolute;left:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,170,60,.5) 25%,rgba(255,120,40,0) 60%);opacity:0;mix-blend-mode:screen}
+.hud{position:absolute;inset:40px;border:2px solid rgba(140,200,255,.35);border-radius:18px}
+.c{position:absolute;width:60px;height:60px;border:5px solid #7cc4ff}
+.c1{left:28px;top:28px;border-right:0;border-bottom:0}.c2{right:28px;top:28px;border-left:0;border-bottom:0}
+.c3{left:28px;bottom:28px;border-right:0;border-top:0}.c4{right:28px;bottom:28px;border-left:0;border-top:0}
+#top{position:absolute;left:90px;right:90px;top:70px;display:flex;justify-content:space-between;align-items:center;font:700 30px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#bfe3ff}
+#rec{display:inline-block;width:22px;height:22px;border-radius:50%;background:#ff3b30;margin-right:16px;vertical-align:-2px}
+#bars{display:flex;gap:6px;align-items:flex-end;height:34px}
+#bars i{display:block;width:10px;background:#7cc4ff;border-radius:2px}
+#bot{position:absolute;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;font:700 28px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#9fc4f2}
+#alt b{color:#fff}
+#alert{position:absolute;left:50%;top:170px;transform:translateX(-50%);background:#1f9d6b;color:#fff;font:900 54px/1 system-ui,sans-serif;letter-spacing:.06em;padding:18px 40px;border-radius:14px;opacity:0;white-space:nowrap;box-shadow:0 0 60px rgba(40,220,140,.6)}
+#iss{position:absolute;left:50%;top:33%;width:600px;transform:translate(-50%,-50%);opacity:0}
+#iss svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+#msg{position:absolute;left:50%;bottom:170px;transform:translateX(-50%);width:1500px;min-height:250px;background:rgba(4,12,32,.78);border:2px solid rgba(140,200,255,.45);border-radius:22px;padding:34px 48px;font:600 54px/1.32 system-ui,sans-serif;opacity:0;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#msg .who{font:800 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#7cc4ff;margin-bottom:18px;display:block}
+#msg .cur{display:inline-block;width:.5em;height:1em;background:#7cc4ff;vertical-align:-.12em;margin-left:4px}
+#frags{position:absolute;left:50%;top:300px;transform:translateX(-50%);display:flex;gap:34px;opacity:0}
+.frag{width:150px;height:150px;border-radius:22px;background:linear-gradient(135deg,#12306b,#1f63c6);border:3px solid #bfe3ff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 64px/1 ui-monospace,Menlo,monospace;color:#fff;box-shadow:0 0 40px rgba(90,169,255,.7)}
+.frag small{font:700 18px/1 ui-monospace,monospace;letter-spacing:.1em;color:#bfe3ff;margin-top:8px}
+#pics{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;gap:50px;align-items:center;opacity:0}
+#pics .p{width:620px;opacity:0}
+#pics .p svg{width:100%;height:auto;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#greek{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;gap:26px;opacity:0}
+#greek span{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 72px/1 Georgia,serif;color:#0b1a3a;background:radial-gradient(circle at 35% 30%,#fff,#cfd5dd 60%,#a9b1bc);box-shadow:0 0 30px rgba(190,227,255,.6)}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
+#title h1{font:900 190px/1 system-ui,sans-serif;letter-spacing:-.03em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+#title h1 em{font-style:normal;background:linear-gradient(90deg,#bfe3ff,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title p{font:800 34px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#bfe3ff;margin-top:34px;text-transform:uppercase}
+#title p b{color:#fff}
+#title .tag{font:700 32px/1 ui-monospace,monospace;background:rgba(10,30,70,.75);border:2px solid rgba(150,200,255,.4);padding:14px 22px;border-radius:12px;margin-top:30px;color:#cfe7ff}
+#noise{position:absolute;inset:0;width:1920px;height:1080px;image-rendering:pixelated;opacity:0;mix-blend-mode:screen}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,rgba(0,0,0,0) 2px 5px);pointer-events:none}
+#black{position:absolute;inset:0;background:#000;opacity:0}
+#term{position:absolute;left:50%;top:290px;transform:translateX(-50%);width:1100px;background:rgba(4,12,32,.85);border:2px solid rgba(140,200,255,.45);border-radius:20px;padding:30px 44px;font:700 40px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#d8e8ff;opacity:0}
+#term .ok{color:#4ee39a}#term .n{color:#9ff0c9}
+#green{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(40,220,140,0),rgba(40,220,140,.28));opacity:0}
+#nominal{position:absolute;z-index:5;left:50%;top:150px;transform:translateX(-50%);font:900 54px/1 system-ui,sans-serif;letter-spacing:.06em;color:#4ee39a;text-shadow:0 0 30px rgba(40,220,140,.7);opacity:0;white-space:nowrap}
+#title h2{font:900 64px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#4ee39a;margin-bottom:26px;text-shadow:0 0 30px rgba(40,220,140,.6)}
+</style></head><body>
+<div id="bg"></div><div id="shade"></div><div id="green"></div>
+<div id="iss"></div>
+<div id="term"></div>
+<div id="alert">✔ PROGRAMA RECIBIDO</div>
+<div id="nominal">✔ ÓRBITA NOMINAL · ENLACE RESTABLECIDO</div>
+<div id="msg"><span class="who">▶ TRIPULACIÓN DE LA EEI</span><span id="txt"></span><span class="cur" id="cur"></span></div>
+<div id="title"><h2>MISIÓN CUMPLIDA</h2><h1>Código <em>Órbita</em></h1><div class="tag">&gt; eei.estado = "EN ÓRBITA"</div><p>Una misión creada por el <b>Club Robótica Granada</b><br>para <b>ESERO Spain</b></p></div>
+<div class="hud"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i></div>
+<div id="top"><span><span id="rec"></span>ENLACE RESTABLECIDO · EEI → TIERRA</span><span id="bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+<div id="bot"><span id="alt">ALTITUD <b>409,0</b> km</span><span id="tc">T+00:00</span></div>
+<canvas id="noise" width="480" height="270"></canvas>
+<div id="scan"></div><div id="black"></div>
+<script>
+const $=id=>document.getElementById(id);
+(async()=>{$('iss').innerHTML=await (await fetch('eei.svg')).text();window.ready=true;})();
+const CMD=[['ENERGIA',100],['ORIENTAR',90],['IMPULSO',3],['ALTITUD',415],['VELOCIDAD',28],['VUELTAS',16],['ANTENA',5]];
+const MSG=[
+ [18.0,26.0,'Aquí la tripulación de la Estación Espacial Internacional. Hemos recibido vuestro programa: la estación vuelve a su órbita.'],
+ [26.0,34.0,'Habéis rastreado las radiobalizas, reparado la antena OMEGA y programado el rescate como un auténtico Control de Misión.'],
+ [34.0,40.0,'Desde 400 km de altura: ¡gracias, equipo de rescate! Corto y cambio.'],
+];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));const ramp=(t,a,b)=>cl((t-a)/(b-a),0,1);
+const win=(t,a,b,f=.6)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function noise(amount,frame){const c=$('noise'),x=c.getContext('2d');seed=frame*7919+13;
+ const im=x.createImageData(480,270);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+ x.putImageData(im,0,0);c.style.opacity=amount;}
+window.render=function(t){
+ const frame=Math.round(t*30);
+ $('bg').style.transform=`scale(${1.12-t*0.0016}) translateY(${-20+t*0.8}px)`;
+ let nz=0.9*(1-ramp(t,1.2,3.2))+0.9*ramp(t,45.2,46);
+ for(const c of [10,18,26,34]) nz=Math.max(nz,0.3*(1-Math.min(1,Math.abs(t-c)/0.16)));
+ noise(nz,frame);
+ const lvl=t<3?Math.floor(ramp(t,0.3,3)*5):5;
+ [...$('bars').children].forEach((b,i)=>{b.style.height=(8+i*6.5)+'px';b.style.opacity=i<lvl?1:.2});
+ $('rec').style.opacity=(Math.floor(t*2)%2)?1:.25;$('rec').style.background='#4ee39a';
+ $('tc').textContent='T+00:'+String(Math.floor(t)).padStart(2,'0');
+ const alt=409+ramp(t,10,17.5)*6;$('alt').innerHTML='ALTITUD <b>'+alt.toFixed(1).replace('.',',')+'</b> km';
+ $('alt').style.color=t>10?'#4ee39a':'#9fc4f2';
+ // programa recibido + terminal
+ $('alert').style.opacity=win(t,3,10,.3);
+ const n=Math.floor((t-3.6)/0.75);
+ $('term').innerHTML=CMD.map(([w,v],i)=>i<=n?`<div>&gt; eei.${w}(<span class="n">${v}</span>); <span class="ok">${i<n||t>3.6+i*.75+.4?'✔':''}</span></div>`:'').join('');
+ $('term').style.opacity=win(t,3.4,10,.4);
+ // EEI sube
+ const io=Math.max(win(t,10,18.2,.6),win(t,18,40.5,.6)*.95);$('iss').style.opacity=io;
+ const up=ramp(t,10,17.5);const e=up*up*(3-2*up);
+ $('iss').style.transform=`translate(-50%,calc(-50% + ${(1-e)*240+70}px)) rotate(${(1-e)*-14}deg) scale(${.8+e*.2})`;
+ $('nominal').style.opacity=win(t,16.5,40,.6)*(t<18?((Math.floor(t*3)%2)?1:.6):1);
+ $('green').style.opacity=win(t,16,24,.8)*(0.6+0.4*Math.sin(t*4));
+ // mensajes
+ const m=MSG.find(x=>t>=x[0]&&t<x[1]);
+ if(m){const k=Math.floor((t-m[0]-.35)*34);$('txt').textContent=m[2].slice(0,Math.max(0,k));$('cur').style.opacity=(k<m[2].length||Math.floor(t*2.5)%2)?1:0;}
+ $('msg').style.opacity=t>=18&&t<40?1:0;
+ // título
+ const ti=ramp(t,40.3,41.3)*(1-ramp(t,44.6,45.4));$('title').style.opacity=ti;$('title').style.transform=`scale(${.96+ramp(t,40.3,46)*.06})`;
+ for(const id of ['top','bot']) $(id).style.opacity=t<40.2?1:0;
+ $('black').style.opacity=Math.max(1-ramp(t,0,.5),ramp(t,45.5,46));
+};
+window.KN=null;window.renderW=function(t){const k=window.KN;let o=t;for(let i=0;i<k.length-1;i++){const [n0,o0]=k[i],[n1,o1]=k[i+1];if(t>=n0&&t<=n1){o=o0+(t-n0)*(o1-o0)/(n1-n0);break}}render(o)};
+</script></body></html>

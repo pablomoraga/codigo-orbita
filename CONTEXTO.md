@@ -30,6 +30,7 @@ Taller del **Club Robótica Granada** para ESERO Spain (ESA) en el Parque de las
 | `fuentes/simulador/` | `sim_template.html` + `mask.b64`: la consola se genera sustituyendo `__MASK__` por el contenido de `mask.b64` |
 | `fuentes/programas/` | Código MakeCode (`baliza.ts`, `brujula.ts`, `omega.ts`, `base.ts`) y `build.py` (compilación local con pxt) |
 | `fuentes/infografias/` | HTML de la infografía y la ficha técnica (se pasan a JPG con captura de pantalla) |
+| `fuentes/videos/` | Vídeos de inicio y cierre: páginas animadas (`inicio.html`, `final.html`) filmadas con Playwright (`render.js`), mezcla de sonido y voz (`mezcla.py`, `plan.json` con los tiempos) y el generador de voces de Windows (`GENERAR-VOCES.bat`) |
 | `fuentes/impresion3d/` | SCAD editables: satélite (+ logo_crg), bandejas de balizas, tapas OMEGA, insignia |
 
 Notas:
@@ -44,7 +45,11 @@ Notas:
 - Enlazada desde la pestaña «Talleres» de https://pablomoraga.github.io/
 - Colaborador invitado: jajulca.
 
+## Presentar (Live)
+`presentar.html`: diapositivas a pantalla completa para proyectar a los participantes, sin soluciones (flechas o espacio para avanzar, F para pantalla completa). Incluye los dos vídeos.
+
 ## Pendiente
+- Sustituir la voz de Windows (Helena) por una más natural (ElevenLabs u otra): dejar los 8 audios con los mismos nombres `voz-inicio1…5`, `voz-final1…3` y volver a mezclar.
 - Probar OMEGA físicamente con los cables de la solución.
 - Calibrar la radio en el museo (a 1 m de cada baliza, tocar el logo de la brújula).
 - Decidir si la licencia de esta web (CC BY-NC 4.0) debe igualarse a la de la web principal (CC BY-NC-ND 4.0).

@@ -5,6 +5,7 @@
 Equipos de familias (niños de 7 a 13 años con un adulto) recorren el Parque con una **brújula de radio** hecha con micro:bit, encuentran **6 radiobalizas**, reparan la antena de la **estación OMEGA** y escriben en la **consola de Control de Misión** el programa que devuelve la Estación Espacial Internacional a su órbita. 30–40 minutos, hasta 6 equipos.
 
 🌐 **Web del taller:** https://pablomoraga.github.io/codigo-orbita/
+▶️ **Presentar (Live) para proyectar:** https://pablomoraga.github.io/codigo-orbita/presentar.html
 🖥️ **Consola de Control de Misión:** https://pablomoraga.github.io/codigo-orbita/simulador/
 
 ## Qué hay en la web
