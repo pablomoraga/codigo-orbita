@@ -149,9 +149,8 @@ for k in CIRCUITO:
         b['griego'], b['nombre'], b['mb'], b['lugar_corto'], e(b['lugar']), e(b['transmision']), e(b['pista']), e(b['dato']))
 pagina('balizas.html',
  '<p class="intro">Seis radiobalizas repartidas por el Parque de las Ciencias. Cada una guarda un fragmento del programa y emite un «latido» de radio cada segundo para que las brújulas la encuentren.</p>'
- + '<div class="galeria">' + fig('img/piezas/bandeja.jpg', 'Piezas impresas de la bandeja de una baliza', 'Bandeja impresa de cada baliza: marco de la LCD, marco de la ranura, anillo del pulsador y placa.')
- + fig('img/fotos/lcd-1602.jpg', 'Pantalla LCD 1602 con módulo I2C', 'La pantalla LCD 1602 con su módulo I2C (HW-61).')
- + fig('img/fotos/omega-bornas.jpg', 'Pulsador arcade y bornas', 'El pulsador arcade de la baliza, junto a las bornas de OMEGA.') + '</div>'
+ + '<div class="galeria">' + figsvg(svg.ilus_baliza(), 'Una baliza: caja con pantalla, placa con su nombre y pulsador arcade.')
+ + fig('img/piezas/bandeja.jpg', 'Piezas impresas de la bandeja de una baliza', 'Bandeja impresa de cada baliza: marco de la LCD, marco de la ranura, anillo del pulsador y placa.') + '</div>'
  + h2('Dónde están en el Parque')
  + '<div class="balizas">' + tarjetas_balizas + '</div>'
  + caja('ojo', ul(['<b>Sala Explora</b> es para niños de 3 a 10 años, con sesiones guiadas: la baliza va <b>en la entrada</b>, fuera de la sala.',
@@ -183,10 +182,8 @@ pagina('balizas.html',
 # =================================================================== 04 · BRÚJULA
 pagina('brujula.html',
  '<p class="intro">Cada equipo lleva una micro:bit dentro de un mini satélite impreso en 3D. No señala el norte: es un <b>receptor de radio</b> que mide lo fuerte que llega el latido de la baliza más cercana.</p>'
- + '<div class="galeria">' + fig('img/fotos/brujula-frontal.jpg', 'Frontal de la brújula con los botones A y B', 'Frontal: botón A cuadrado, B redondo y la matriz de LED.')
- + fig('img/fotos/brujula-tapa.jpg', 'Tapa de la brújula con el logo del Club Robótica Granada', 'Tapa trasera con el logo del Club Robótica Granada y «CÓDIGO ÓRBITA».')
- + fig('img/fotos/brujula-microbit.jpg', 'micro:bit encajada en el frontal', 'La micro:bit entra a presión en el marco del frontal.')
- + fig('img/fotos/brujula-portapilas.jpg', 'Portapilas en la cuna de la tapa', 'El portapilas va en la cuna de la tapa.') + '</div>'
+ + '<div class="galeria">' + figsvg(svg.ilus_brujula(), 'Frontal: botón A cuadrado, B redondo y la matriz de LED en modo radar.')
+ + figsvg(svg.ilus_tapa(), 'Tapa trasera con el logo del Club Robótica Granada y «CÓDIGO ÓRBITA».') + '</div>'
  + h2('Cómo se lee el radar')
  + figsvg(svg.niveles(), 'De lejos a cerca: más filas encendidas. A unos 1 m parpadean los 25 LED.')
  + P('La brújula escucha los latidos de todas las balizas y se queda con la más fuerte (con una media suave para que el nivel no dé saltos). '
@@ -215,9 +212,8 @@ pistas = ''.join('<li>%s</li>' % e(p) for p in PISTAS_OMEGA)
 pagina('omega.html',
  '<p class="intro">El séptimo fragmento está en el Open Lab, atrapado en la estación OMEGA porque su antena se ha desconectado. '
  'Hay <b>2 estaciones iguales</b> para que no se formen colas. OMEGA no usa la radio: solo comprueba las conexiones.</p>'
- + '<div class="galeria">' + fig('img/piezas/omega_montaje.jpg', 'Tapas de OMEGA sobre la caja', 'Las dos tapas impresas sobre la caja estanca de 140 × 105 mm.')
- + fig('img/fotos/omega-caja.jpg', 'Caja estanca', 'La caja estanca que aloja la electrónica.')
- + fig('img/fotos/omega-bornas.jpg', 'Bornas de colores', 'Bornas de 4 colores, con terminal para soldar.') + '</div>'
+ + '<div class="galeria">' + figsvg(svg.ilus_omega(), 'Un equipo a medias: 2 cables puestos y la pantalla pide los que faltan.')
+ + fig('img/piezas/omega_montaje.jpg', 'Tapas de OMEGA sobre la caja', 'Las dos tapas impresas sobre la caja estanca de 140 × 105 mm.') + '</div>'
  + h2('El reto de la antena')
  + P('El equipo recibe <b>4 cables</b> y debe unir cada borna de arriba con una de abajo. En el cuaderno tiene el protocolo de reparación:')
  + '<ol class="pasos">%s</ol>' % pistas
@@ -319,8 +315,7 @@ pagina('impresion-3d.html',
  + dl(DL + '05_Impresion3D/balizas/marcos_baliza.scad', 'Diseño editable', 'OpenSCAD') + '</div>'
  + h2('Brújula: mini satélite')
  + '<div class="galeria">' + fig('img/piezas/sat_prueba.jpg', 'Pieza de prueba', 'Pieza de prueba: solo el frontal, para comprobar el ajuste.')
- + fig('img/piezas/sat_tapa_int.jpg', 'Interior de la tapa', 'Interior de la tapa: cuna del portapilas y postes.')
- + fig('img/fotos/brujula-prototipo.jpg', 'Prototipo impreso', 'Uno de los prototipos durante el diseño.') + '</div>'
+ + fig('img/piezas/sat_tapa_int.jpg', 'Interior de la tapa', 'Interior de la tapa: cuna del portapilas y postes.')+ '</div>'
  + ol(['Imprime <code>satelite_prueba.stl</code> y prueba tu micro:bit. Si entra muy dura o queda floja, ajusta el parámetro <code>RIB_I</code> del <code>.scad</code>.',
        'Imprime <code>satelite_cuerpo.stl</code> con el frontal sobre la cama.',
        'Imprime <code>satelite_tapa.stl</code>. El texto y el logo van grabados 0,4 mm.',
@@ -479,7 +474,7 @@ def plantilla(titulo, cuerpo, actual=None, desc=''):
             '<span>© Pablo Moraga · %s · Material educativo con licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license">CC BY-NC 4.0</a> · '
             '<a href="%s">Código en GitHub</a></span></div>'
             '<p class="hint" style="color:#9fb6dc;padding:8px 4px">micro:bit es una marca de la Micro:bit Educational Foundation. ESA, ESERO e IKEA son marcas de sus propietarios; '
-            'se citan solo para describir el material. Todas las ilustraciones y el fondo son originales.</p></footer>'
+            'se citan solo para describir el material. Todas las ilustraciones, los diagramas y el fondo son originales, dibujados para esta web.</p></footer>'
             '<script src="app.js"></script></body></html>') % (
         e(titulo), e(desc), CLUB, svg.eei('eei-lado', 'l'), icon('globo', 22), nav, main, CLUB_URL, CLUB, CLUB, REPO)
 

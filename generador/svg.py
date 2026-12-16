@@ -259,3 +259,95 @@ def radio():
             '<path d="M655 195H388m8-6-8 6 8 6" fill="none" stroke="#d98a00" stroke-width="2.5"/><text x="520" y="188" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">OK:3 · M:3:texto</text>'
             '<text x="520" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#566174">solo reacciona la brújula del equipo 3</text>'
             '</svg>')
+
+# ------------------------------------------------------------------ ilustraciones de las piezas (dibujadas a partir de las fotos)
+_FONDO = ('<defs><radialGradient id="%sbg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1d4fa3"/><stop offset=".6" stop-color="#0b1a3a"/>'
+          '<stop offset="1" stop-color="#050b1c"/></radialGradient></defs><rect width="100%%" height="100%%" rx="18" fill="url(#%sbg)"/>')
+
+def _leds(x0, y0, paso, r, filas=5, parp=False):
+    s = ''
+    for y in range(5):
+        for x in range(5):
+            on = 4 - y < filas
+            s += '<rect x="%g" y="%g" width="%g" height="%g" rx="1.5" fill="%s"/>' % (x0 + x * paso, y0 + y * paso, r, r * 1.4, '#ff3b30' if on else '#2a2f38')
+            if on: s += '<rect x="%g" y="%g" width="%g" height="%g" rx="3" fill="#ff3b30" opacity=".25"/>' % (x0 + x * paso - 3, y0 + y * paso - 3, r + 6, r * 1.4 + 6)
+    return s
+
+def ilus_brujula():
+    """Mini satélite visto de frente, con la micro:bit encendida en modo radar."""
+    s = '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de la brújula de mini satélite">' + _FONDO % ('b', 'b')
+    for i in range(30):
+        s += '<circle cx="%d" cy="%d" r="1" fill="#fff" opacity=".5"/>' % ((i * 97) % 520, (i * 53) % 340)
+    # paneles solares
+    for x in (34, 100, 356, 422):
+        s += '<rect x="%d" y="120" width="62" height="110" rx="5" fill="#f2c200" stroke="#8a6d00" stroke-width="3"/>' % x
+        s += ''.join('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#8a6d00" stroke-width="2"/>' % (x + 4, 120 + k * 22, x + 58, 120 + k * 22) for k in range(1, 5))
+        s += '<line x1="%d" y1="124" x2="%d" y2="226" stroke="#8a6d00" stroke-width="2"/>' % (x + 31, x + 31)
+    s += '<rect x="102" y="168" width="316" height="14" fill="#d8b000"/>'
+    # antena parabólica
+    s += '<path d="M260 72 L245 30" stroke="#d8b000" stroke-width="8" stroke-linecap="round"/><circle cx="243" cy="26" r="10" fill="#f2c200" stroke="#8a6d00" stroke-width="3"/>'
+    s += '<path d="M222 78 Q262 40 304 52 Q290 86 222 78z" fill="#f2c200" stroke="#8a6d00" stroke-width="3"/>'
+    # cuerpo
+    s += '<rect x="170" y="80" width="180" height="220" rx="26" fill="#f2c200" stroke="#8a6d00" stroke-width="4"/>'
+    s += '<rect x="214" y="122" width="92" height="98" rx="18" fill="#111722" stroke="#8a6d00" stroke-width="3"/>'
+    s += '<rect x="236" y="104" width="48" height="24" rx="12" fill="#111722"/><circle cx="249" cy="116" r="5" fill="#c9a24a"/><circle cx="271" cy="116" r="5" fill="#c9a24a"/>'
+    s += _leds(230, 136, 15, 9, 4)
+    s += '<rect x="186" y="160" width="20" height="20" rx="3" fill="#111722"/><text x="196" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#5a4600">A</text>'
+    s += '<circle cx="325" cy="170" r="12" fill="#111722"/><text x="325" y="152" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#5a4600">B</text>'
+    s += '<text x="260" y="272" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="40" fill="#111722" letter-spacing="-1">esero</text>'
+    # ondas de radio
+    s += ''.join('<path d="M%d 60 a%d %d 0 0 1 0 %d" fill="none" stroke="#5aa9ff" stroke-width="3" opacity="%.2f"/>' % (440 + k * 16, 30 + k * 12, 30 + k * 12, 60 + k * 24, 1 - k * .25) for k in range(3))
+    return s + '</svg>'
+
+def ilus_baliza():
+    """Caja de la baliza con la pantalla mostrando el fragmento y el pulsador arcade."""
+    s = '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de una baliza">' + _FONDO % ('k', 'k')
+    # caja (tapa vista en perspectiva suave)
+    s += '<path d="M80 130 L260 80 L450 120 L270 175z" fill="#e9ecf0" stroke="#6b7787" stroke-width="3"/>'
+    s += '<path d="M80 130 L270 175 L270 300 L90 250z" fill="#c9ced6" stroke="#6b7787" stroke-width="3"/>'
+    s += '<path d="M270 175 L450 120 L440 245 L270 300z" fill="#a9b1bc" stroke="#6b7787" stroke-width="3"/>'
+    # pantalla en el frente
+    s += '<g transform="matrix(1 .24 0 1 108 182)"><rect width="140" height="56" rx="6" fill="#0c1f52"/><rect x="8" y="8" width="124" height="40" rx="3" fill="#1b3f9e"/>'
+    s += '<text x="14" y="25" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">ORDEN: IMPULSO</text><text x="14" y="42" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">NUMERO: 3</text></g>'
+    # placa
+    s += '<g transform="matrix(1 -.3 0 1 300 220)"><rect width="110" height="34" rx="6" fill="#0b1a3a"/><text x="55" y="23" text-anchor="middle" font-family="monospace" font-weight="800" font-size="15" fill="#fff" letter-spacing="2">α ALFA</text></g>'
+    # pulsador arcade en la tapa
+    s += '<ellipse cx="300" cy="118" rx="46" ry="20" fill="#5a0f1b"/><ellipse cx="300" cy="110" rx="38" ry="16" fill="#d7263d"/><ellipse cx="294" cy="106" rx="16" ry="5" fill="#ff8a95" opacity=".7"/>'
+    # ondas
+    s += ''.join('<path d="M%d %d a%d %d 0 0 1 %d 0" fill="none" stroke="#5aa9ff" stroke-width="3" opacity="%.2f"/>' % (300 - 30 - k * 18, 78 - k * 10, 30 + k * 18, 22 + k * 8, 60 + k * 36, 1 - k * .3) for k in range(3))
+    return s + '</svg>'
+
+def ilus_omega():
+    """Caja estanca de OMEGA con las 8 bornas, cables y la pantalla."""
+    s = '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de la estación OMEGA">' + _FONDO % ('o', 'o')
+    s += '<rect x="110" y="26" width="300" height="290" rx="22" fill="#c9ced6" stroke="#6b7787" stroke-width="4"/>'
+    s += ''.join('<circle cx="%d" cy="%d" r="7" fill="#9aa3ae"/>' % (x, y) for x in (130, 390) for y in (46, 296))
+    s += '<rect x="140" y="52" width="240" height="120" rx="14" fill="#2f7f86" stroke="#1d5a60" stroke-width="3"/>'
+    s += '<text x="260" y="72" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11" fill="#f2c200" letter-spacing="2">CÓDIGO ÓRBITA</text>'
+    pos = {}
+    for fila, lista, y in (('A', ARRIBA, 98), ('B', ABAJO, 146)):
+        for i, (col, pin) in enumerate(lista):
+            pos[(fila, col)] = (176 + i * 56, y)
+    for (fila, col), (x, y) in pos.items():
+        s += '<circle cx="%d" cy="%d" r="14" fill="%s" stroke="#1b2230" stroke-width="2.5"/><circle cx="%d" cy="%d" r="5" fill="#1b2230"/>' % (x, y, COLOR_HEX[col], x, y)
+    # dos cables puestos y dos sueltos
+    for c1, c2 in (('verde', 'amarillo'), ('amarillo', 'rojo')):
+        (x1, y1), (x2, y2) = pos[('A', c1)], pos[('B', c2)]
+        s += '<path d="M%d %d C%d %d %d %d %d %d" fill="none" stroke="#0b1a3a" stroke-width="5" stroke-linecap="round"/>' % (x1, y1, x1 - 30, y1 + 20, x2 + 30, y2 - 20, x2, y2)
+    s += '<path d="M430 200 q40 20 20 60 t40 50" fill="none" stroke="#0b1a3a" stroke-width="5" stroke-linecap="round"/><circle cx="430" cy="200" r="7" fill="#d7263d"/>'
+    s += '<path d="M80 210 q-40 30 -10 70" fill="none" stroke="#0b1a3a" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="210" r="7" fill="#1e6fd9"/>'
+    s += '<rect x="170" y="190" width="180" height="96" rx="10" fill="#2f7f86" stroke="#1d5a60" stroke-width="3"/>'
+    s += '<rect x="186" y="204" width="148" height="50" rx="4" fill="#1b3f9e"/>'
+    s += '<text x="194" y="225" font-family="monospace" font-weight="700" font-size="12.5" fill="#e8f2ff">Cables: 2/4</text><text x="194" y="244" font-family="monospace" font-weight="700" font-size="12.5" fill="#e8f2ff">Faltan cables</text>'
+    s += '<text x="260" y="276" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#f2c200">esero</text>'
+    return s + '</svg>'
+
+def ilus_tapa():
+    """Tapa trasera de la brújula: logo del Club Robótica Granada y «CÓDIGO ÓRBITA»."""
+    s = '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de la tapa de la brújula con el logo del Club Robótica Granada">' + _FONDO % ('t', 't')
+    s += '<rect x="120" y="30" width="280" height="280" rx="34" fill="#f2c200" stroke="#8a6d00" stroke-width="4"/>'
+    s += ''.join('<circle cx="%d" cy="%d" r="11" fill="#8a6d00"/><circle cx="%d" cy="%d" r="6" fill="#050b1c"/>' % (x, y, x, y) for x in (150, 370) for y in (60, 280))
+    s += '<text x="260" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" fill="#111722" letter-spacing="1">CÓDIGO ÓRBITA</text>'
+    s += '<text x="260" y="222" text-anchor="middle" font-family="Impact,\'Arial Black\',system-ui,sans-serif" font-weight="900" font-size="104" fill="#111722" letter-spacing="-3">CRG</text>'
+    s += '<text x="260" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#111722" letter-spacing="3">CLUB ROBÓTICA GRANADA</text>'
+    return s + '</svg>'
