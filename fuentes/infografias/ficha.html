@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><style>
+:root{--bg:#f4f7fb;--p:#fff;--l:#d5dee9;--t:#16202b;--m:#5b6b7c;--a:#0b6fb8;--w:#c27400;--b:#c8283c;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:"DejaVu Sans",sans-serif;width:1500px;font-size:15.5px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;background:#0b3d66;color:#fff}
+.top .org{font-weight:800;letter-spacing:.16em;font-size:14px}.top .org b{color:#7fd0ff}
+.top h1{margin:0;font-size:30px;letter-spacing:.08em;text-align:center}.top h1 small{display:block;font-size:13px;color:#c9def0;letter-spacing:.18em;font-weight:400;font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 22px 0}
+.c{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(20,40,70,.06)}
+.c h2{margin:0 0 10px;font-size:15px;letter-spacing:.06em;color:var(--a);border-bottom:2px solid #e3edf7;padding-bottom:6px}
+.s2{grid-column:span 2}
+table{width:100%;border-collapse:collapse}td,th{padding:5px 7px;border-bottom:1px solid #e6ecf3;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--m);letter-spacing:.05em}
+code{font-family:var(--mono);color:#8a3ab9;background:#f4eefa;padding:1px 4px;border-radius:3px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.kv b{color:var(--t)}.kv span{color:#334454}
+.wire{display:flex;gap:16px;align-items:center;justify-content:center;margin:6px 0}
+.blk{border:2px solid var(--l);border-radius:8px;padding:8px 10px;background:#f8fafc;min-width:150px}
+.blk .tt{font-size:12px;color:var(--m);font-weight:700;margin-bottom:6px;text-align:center}
+.pin{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;padding:3px 0;font-weight:700}
+.pin i{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.lines{display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--m)}
+.lines div{display:flex;align-items:center;gap:6px}.lines s{display:inline-block;width:80px;height:4px;text-decoration:none;border-radius:2px}
+.note{font-size:14px;color:#334454;line-height:1.5;margin:8px 0 0}
+.warn{border-left:4px solid var(--w);padding:7px 10px;background:#fff6e5;font-size:14px;margin-top:8px;line-height:1.5}
+.bad{border-left:4px solid var(--b);padding:7px 10px;background:#fdecee;font-size:14px;margin-top:8px;line-height:1.5}
+.ctl td:first-child{font-weight:700;white-space:nowrap;width:118px}
+.mx{display:inline-grid;grid-template-columns:repeat(5,7px);gap:2px;vertical-align:middle;margin-right:8px;background:#1d2a38;padding:3px;border-radius:3px}
+.mx i{width:7px;height:7px;background:#3a4756;border-radius:1px}.mx i.on{background:#ff4d4d}
+.route td{font-family:var(--mono);font-size:14.5px}.route td:first-child{font-family:inherit;font-weight:700}
+.foot{text-align:center;color:var(--m);font-size:12px;letter-spacing:.12em;margin:16px 0}
+</style></head><body>
+<div class="top"><div class="org">CLUB ROBÓTICA GRANADA · <b>ESERO</b> · ESA</div>
+<h1>CÓDIGO ÓRBITA<small>FICHA TÉCNICA RÁPIDA · 30–40 MIN · HASTA 6 EQUIPOS</small></h1>
+<div class="org" style="color:#c9def0">MakeCode · micro:bit V2</div></div>
+<div class="grid">
+
+<div class="c s2"><h2>CÓDIGO DE ÓRBITA · 6 BALIZAS + OMEGA</h2>
+<table><tr><th>PASO</th><th>BALIZA</th><th>LETRA</th><th>MICRO:BIT</th><th>COMANDO</th><th>LUGAR</th></tr>
+<tr><td>1</td><td>ÉPSILON</td><td><code>E</code></td><td>MB-05</td><td><code>eei.ENERGIA(100);</code></td><td>Tocar el cielo</td></tr>
+<tr><td>2</td><td>GAMMA</td><td><code>G</code></td><td>MB-03</td><td><code>eei.ORIENTAR(90);</code></td><td>Viaje al Cuerpo Humano</td></tr>
+<tr><td>3</td><td>ALFA</td><td><code>A</code></td><td>MB-01</td><td><code>eei.IMPULSO(3);</code></td><td>Sala Explora (entrada)</td></tr>
+<tr><td>4</td><td>ZETA</td><td><code>Z</code></td><td>MB-06</td><td><code>eei.ALTITUD(415);</code></td><td>Torre de Observación · máquinas</td></tr>
+<tr><td>5</td><td>BETA</td><td><code>B</code></td><td>MB-02</td><td><code>eei.VELOCIDAD(28);</code></td><td>EXPLORA el Desván</td></tr>
+<tr><td>6</td><td>DELTA</td><td><code>D</code></td><td>MB-04</td><td><code>eei.VUELTAS(16);</code></td><td>Titanic</td></tr>
+<tr><td>7</td><td>OMEGA</td><td><code>O</code></td><td>MB-07 / 08</td><td><code>eei.ANTENA(5);</code></td><td>Open Lab · reto de la antena</td></tr></table>
+<p class="note">El orden lo deducen los equipos con el manual de vuelo: energía → orientar → motores → altura → velocidad → vueltas → comunicación.</p></div>
+
+<div class="c"><h2>RADIO</h2>
+<div class="kv"><b>Grupo / banda</b><span>117 / 42</span><b>Potencia</b><span>6 · base 7</span>
+<b>«Súper cerca»</b><span>señal &gt; −60 → parpadean los 25 LED</span><b>Guardar comando</b><span>señal &gt; −65 (pegada a la baliza)</span></div>
+<table style="margin-top:8px"><tr><th>MENSAJE</th><th>QUIÉN</th><th>CUÁNDO</th></tr>
+<tr><td><code>B:G</code></td><td>baliza</td><td>latido cada 1 s</td></tr>
+<tr><td><code>C:G:ORIENTAR:90</code></td><td>baliza</td><td>al pulsar su botón</td></tr>
+<tr><td><code>OK:3</code></td><td>base</td><td>consola validada · solo brújula 3</td></tr>
+<tr><td><code>M:3:texto</code></td><td>base</td><td>mensaje final · solo brújula 3</td></tr></table></div>
+
+<div class="c"><h2>NUMERACIÓN DE LAS MICRO:BIT (16)</h2>
+<table><tr><th>N.º</th><th>FUNCIÓN</th><th>PROGRAMA</th></tr>
+<tr><td>MB-01</td><td>Baliza ALFA</td><td><code>baliza-alfa.hex</code></td></tr>
+<tr><td>MB-02</td><td>Baliza BETA</td><td><code>baliza-beta.hex</code></td></tr>
+<tr><td>MB-03</td><td>Baliza GAMMA</td><td><code>baliza-gamma.hex</code></td></tr>
+<tr><td>MB-04</td><td>Baliza DELTA</td><td><code>baliza-delta.hex</code></td></tr>
+<tr><td>MB-05</td><td>Baliza ÉPSILON</td><td><code>baliza-epsilon.hex</code></td></tr>
+<tr><td>MB-06</td><td>Baliza ZETA</td><td><code>baliza-zeta.hex</code></td></tr>
+<tr><td>MB-07/08</td><td>OMEGA 1 y 2</td><td><code>omega.hex</code></td></tr>
+<tr><td>MB-09…14</td><td>Brújula equipo 1…6</td><td><code>brujula-equipoN.hex</code></td></tr>
+<tr><td>MB-15</td><td>Brújula de repuesto</td><td>hex del equipo que falle</td></tr>
+<tr><td>MB-16</td><td>Base (USB)</td><td><code>base.hex</code></td></tr></table></div>
+
+<div class="c"><h2>RUTA DE CADA EQUIPO</h2>
+<table class="route"><tr><th>EQUIPO</th><th>BRÚJULA</th><th>RECORRIDO</th></tr>
+<tr><td>1</td><td>MB-09</td><td>A → B → G → D → E → Z</td></tr>
+<tr><td>2</td><td>MB-10</td><td>B → G → D → E → Z → A</td></tr>
+<tr><td>3</td><td>MB-11</td><td>G → D → E → Z → A → B</td></tr>
+<tr><td>4</td><td>MB-12</td><td>D → E → Z → A → B → G</td></tr>
+<tr><td>5</td><td>MB-13</td><td>E → Z → A → B → G → D</td></tr>
+<tr><td>6</td><td>MB-14</td><td>Z → A → B → G → D → E</td></tr></table>
+<p class="note">Circuito: Explora (A) → Desván (B) → Cuerpo Humano (G) → Titanic (D) → Tocar el cielo (E) → Torre (Z). Después, todos al Open Lab: <b>OMEGA → consola</b>. Con menos de 6 equipos, se usan las rutas 1, 2, 3… · Salidas escalonadas 1–2 min.</p></div>
+
+<div class="c"><h2>BRÚJULA · CONTROLES</h2>
+<table class="ctl">
+<tr><td>Al encender</td><td><code>EQ1</code> y empieza a buscar</td></tr>
+<tr><td>Sin señal</td><td><span class="mx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>punto parpadeando</td></tr>
+<tr><td>Acercándose</td><td><span class="mx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>nivel 1–5 filas</td></tr>
+<tr><td>Súper cerca</td><td><span class="mx"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>parpadean los 25 → pulsar el botón de la baliza</td></tr>
+<tr><td>B</td><td>repasar comandos guardados (complemento; se borran al apagar)</td></tr>
+<tr><td>Logo (toque)</td><td>letra + señal, p. ej. <code>G -58</code></td></tr>
+<tr><td>A + B</td><td>número de equipo</td></tr></table></div>
+
+<div class="c s2"><h2>BALIZA · ESCUDO KEYESTUDIO → LCD 1602 I2C (HW-61) + PULSADOR ARCADE</h2>
+<div class="wire">
+<div class="blk"><div class="tt">CONECTOR IIC DEL ESCUDO</div>
+<div class="pin"><i style="background:#f2b705"></i>20</div><div class="pin"><i style="background:#82aaff"></i>19</div><div class="pin"><i style="background:#ff5c6c"></i>V2</div><div class="pin"><i style="background:#555"></i>G</div></div>
+<div class="lines"><div><s style="background:#f2b705"></s>SDA · datos</div><div><s style="background:#82aaff"></s>SCL · reloj</div><div><s style="background:#ff5c6c"></s>5 V</div><div><s style="background:#555"></s>GND</div></div>
+<div class="blk"><div class="tt">LCD 1602 · HW-61</div>
+<div class="pin"><i style="background:#f2b705"></i>SDA</div><div class="pin"><i style="background:#82aaff"></i>SCL</div><div class="pin"><i style="background:#ff5c6c"></i>VCC</div><div class="pin"><i style="background:#555"></i>GND</div></div>
+<div class="blk"><div class="tt">COLUMNA IZQ. · PIN 1</div>
+<div class="pin"><i style="background:#f2b705"></i>S ── COM</div><div class="pin"><i style="background:#555"></i>G ── NO</div><div class="pin" style="color:#99a6b3"><i style="background:#ff5c6c;opacity:.3"></i>V1 (nada)</div>
+<div class="tt" style="margin-top:8px">ARCADE (NC sin usar)</div></div></div>
+<div class="warn"><b>Puente V2 en 5V</b> · dirección LCD <code>39</code> (0x27); si no funciona, <code>63</code> (0x3F) · sin letras → girar el <b>tornillo azul</b> (contraste) · puente <b>LED</b> de la LCD puesto.</div>
+<table class="ctl" style="margin-top:8px">
+<tr><td>Reposo</td><td>pantalla y matriz apagadas; sigue emitiendo su latido por radio</td></tr>
+<tr><td>Botón arcade</td><td>«BALIZA ALFA / Fragmento:» y luego 20 s fijo: <code>ORDEN: IMPULSO</code> / <code>NUMERO: 3</code></td></tr>
+<tr><td>Radio</td><td>al pulsar, envía el comando: lo guardan las brújulas pegadas a la baliza</td></tr></table></div>
+
+<div class="c"><h2>ALIMENTACIÓN Y PINES</h2>
+<div class="kv"><b>6×AA (jack 7–9 V)</b><span>recomendado, más de 20 h</span><b>Pila 9 V</b><span>2–4 h, llevar repuesto</span>
+<b>Batería USB</b><span>con modo de baja corriente</span><b>Brújula</b><span>portapilas 2×AAA (53×26×16 mm)</span></div>
+<div class="bad">Nunca dos fuentes a la vez · quitar la alimentación del escudo antes de programar por USB.</div>
+<p class="note"><b>No usar:</b> <code>3 4 6 7 10</code> (matriz) · <code>5 11</code> (botones A/B) · <code>19 20</code> (I2C de la LCD) · <code>0</code> (sonido) · <code>12</code> (reservado). <b>Libres en V2:</b> <code>1 2 8 9 13 14 15 16</code>.</p></div>
+
+<div class="c s2"><h2>ESTACIÓN OMEGA ×2 · RETO DE LA ANTENA (8 BORNAS · 4 CABLES)</h2>
+<table><tr><th>BORNA DE ARRIBA</th><th>PIN (S)</th><th>SOLUCIÓN · VA A</th><th>PIN (S)</th></tr><tr><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#1f9d55;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Verde (arriba)</td><td><code>P1</code></td><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#1e6fd9;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Azul (abajo)</td><td><code>P14</code></td></tr><tr><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#d7263d;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Rojo (arriba)</td><td><code>P2</code></td><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#f2c200;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Amarillo (abajo)</td><td><code>P13</code></td></tr><tr><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#f2c200;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Amarillo (arriba)</td><td><code>P8</code></td><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#1f9d55;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Verde (abajo)</td><td><code>P15</code></td></tr><tr><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#1e6fd9;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Azul (arriba)</td><td><code>P9</code></td><td><span style="display:inline-block;width:13px;height:13px;border-radius:50%;background:#d7263d;border:1px solid #888;vertical-align:-1px;margin-right:6px"></span>Rojo (abajo)</td><td><code>P16</code></td></tr></table>
+<p class="note"><b>Fila de abajo</b> (izq. → dcha.): amarillo · azul · verde · rojo. <b>Cada borna → un solo cable a la patita S de su pin; nunca a V ni a G.</b> LCD fija en el conector IIC (puente V2 en 5V).</p>
+<p class="note"><b>Cómo detecta:</b> pone a 0 un pin cada vez y mira qué pines bajan (los demás escuchan con su pull-up interno). Ningún pin se pone a 1 → no hay cortocircuito posible.</p>
+<div class="warn"><b>Pistas del cuaderno:</b> (1) ningún cable une dos bornas del mismo color · (2) el rojo de arriba busca el color del Sol · (3) el azul de arriba busca el color de Marte → solución única.</div>
+<table class="ctl" style="margin-top:8px"><tr><td>Sin cables</td><td><code>ANTENA OMEGA / Poned 4 cables</code></td></tr>
+<tr><td>Menos de 4</td><td><code>Cables: k/4 / Faltan cables</code></td></tr>
+<tr><td>4 cables</td><td><code>CANALES OK: c/4</code> + aviso sonoro hasta acertar</td></tr>
+<tr><td>Misma fila</td><td><code>CABLE MAL PUESTO</code></td></tr>
+<tr><td>Resuelto</td><td><code>ORDEN: ANTENA / NUMERO: 5</code> + melodía (sin radio). Entre equipos: quitar los 4 cables</td></tr></table></div>
+
+<div class="c"><h2>CONSOLA (SIMULADOR) Y BASE</h2>
+<div class="kv"><b>Inicio</b><span>nombre + <b>nº de equipo (1–6)</b></span>
+<b>Sintaxis</b><span><code>eei.ORDEN(número);</code> líneas 4–10</span>
+<b>Ayuda</b><span>«Pedir ayuda a Control» desde el 2.º intento</span>
+<b>Panel monitor</b><span>Ctrl + Mayús + M · o triple clic en «ESA»</span>
+<b>Base (MB-16)</b><span>USB · Web Serial · Chrome/Edge</span>
+<b>Puestos</b><span>1–2 ordenadores en el Open Lab</span></div>
+<h2 style="margin-top:14px">ANTES DE CADA SESIÓN</h2>
+<p class="note">☐ baterías · ☐ botón de cada baliza · ☐ calibrar con el logo a 1 m · ☐ OMEGA sin cables · ☐ consola reiniciada · ☐ kits de equipo: cuaderno de misión, mapa, bolígrafo y brújula</p></div>
+
+</div>
+<div class="foot">CÓDIGO ÓRBITA · FICHA TÉCNICA · CLUB ROBÓTICA GRANADA · ESERO · ESA · OPEN LAB · PARQUE DE LAS CIENCIAS DE GRANADA</div>
+</body></html>

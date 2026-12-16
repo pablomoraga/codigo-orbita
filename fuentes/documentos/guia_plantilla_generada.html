@@ -1,0 +1,434 @@
+<html><head><meta charset='utf-8'><style>@page{size:A4;margin:14mm 14mm 14mm}
+body{font-family:'Poppins','DejaVu Sans',sans-serif;font-size:9.6pt;line-height:1.45;color:#13233a;margin:0}
+h1{color:#fff;background:#0b1d3a;border-bottom:1.2mm solid #35c4f0;border-radius:2.5mm;padding:3mm 4mm;font-size:16pt;margin:0 0 3mm}
+h2{color:#0b1d3a;margin:6mm 0 2mm;font-size:13pt;border-bottom:.5mm solid #35c4f0;padding-bottom:1mm;page-break-after:avoid}
+h3{color:#1e6fd9;margin:4mm 0 1.5mm;font-size:10.5pt;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;font-size:8.6pt;page-break-inside:avoid}
+th,td{border:.3mm solid #c9d6e4;padding:1.2mm 1.8mm;text-align:left;vertical-align:top}th{background:#e8f0f9}
+code{background:#eef1f6;padding:0 1mm;border-radius:1mm;font-family:'DejaVu Sans Mono';font-size:8.2pt}
+blockquote{border-left:1.2mm solid #ffb02e;margin:2mm 0;padding:2mm 4mm;background:#fff8e6;border-radius:0 2mm 2mm 0}
+blockquote p{margin:1.4mm 0}hr{border:none;border-top:.3mm dashed #c9d6e4;margin:4mm 0}
+ul{padding-left:5mm}li{margin:.8mm 0}p{margin:1.6mm 0}</style></head><body><h1>🛰️ Código Órbita · Guía para responsables del taller</h1>
+<p><strong>30–40 min · hasta 6 equipos con un adulto acompañante · Parque de las Ciencias de Granada · Open Lab</strong>
+Club Robótica Granada · ESERO Spain · ESA</p>
+<hr />
+<h2>1. El taller en una página</h2>
+<p>Cada equipo, con un adulto, recorre el Parque buscando <strong>6 radiobalizas</strong> con su <strong>brújula de radio</strong> (una micro:bit en una carcasa de mini satélite). En cada baliza pulsa el botón grande y la pantalla le muestra un fragmento del programa: una <strong>orden</strong> y un <strong>número</strong>, que apunta en su <strong>cuaderno de misión</strong>. El séptimo fragmento lo consigue en el Open Lab reparando la antena de la <strong>estación OMEGA</strong> (hay 2 estaciones iguales). Con los 7 fragmentos en el orden del manual de vuelo escribe el programa en la <strong>consola de Control de Misión</strong>, y la Estación Espacial Internacional (EEI) vuelve a su órbita.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Baliza</th>
+<th>Lugar</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ÉPSILON</td>
+<td>Tocar el cielo</td>
+<td><code>eei.ENERGIA(100);</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>GAMMA</td>
+<td>Viaje al Cuerpo Humano</td>
+<td><code>eei.ORIENTAR(90);</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>ALFA</td>
+<td>Sala Explora</td>
+<td><code>eei.IMPULSO(3);</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ZETA</td>
+<td>Torre de Observación</td>
+<td><code>eei.ALTITUD(415);</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>BETA</td>
+<td>Desván del Museo</td>
+<td><code>eei.VELOCIDAD(28);</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>DELTA</td>
+<td>Titanic</td>
+<td><code>eei.VUELTAS(16);</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>OMEGA</td>
+<td>Open Lab (estaciones OMEGA 1 y 2)</td>
+<td><code>eei.ANTENA(5);</code></td>
+</tr>
+</tbody>
+</table>
+<p>Las letras de las balizas no siguen el orden del manual a propósito: los equipos tienen que pensar qué fragmento va en cada paso. <strong>Todas las soluciones, rutas y averías están en la «Chuleta del monitor».</strong></p>
+<hr />
+<h2>2. La historia</h2>
+<h3>2.1 Qué contar en el briefing (≈ 3 min)</h3>
+<blockquote>
+<p>«La Estación Espacial Internacional es el laboratorio más grande que hemos construido fuera de la Tierra. Vuela a unos 400 kilómetros de altura, a unos 28 000 km/h, y da una vuelta a la Tierra cada hora y media. Dentro viven astronautas de varios países.</p>
+<p>Hace unos minutos, una tormenta solar —una nube enorme de partículas lanzada por el Sol— ha borrado el programa que controla su órbita. Sin él, la estación va perdiendo altura.</p>
+<p>Antes de quedarse a oscuras, la tripulación partió el programa de rescate en 7 fragmentos y los envió por radio a la Tierra. Seis llegaron a <strong>radiobalizas de emergencia</strong> repartidas por el Parque, como las que llevan los barcos y los aviones para que los encuentren. El séptimo está atrapado aquí, en la estación OMEGA, porque su antena se ha desconectado.</p>
+<p>Cada equipo tiene una <strong>brújula</strong> que no señala el norte: es un <strong>receptor de radio</strong>. Cuanto más cerca de una baliza, más luces se encienden. Cuando parpadeen todas, estáis al lado: pulsad su botón y apuntad el fragmento en vuestro cuaderno. Después reparad la antena de OMEGA y enviad el programa desde la consola. La tripulación cuenta con vosotros.»</p>
+</blockquote>
+<h3>2.2 Las piezas de la historia</h3>
+<table>
+<thead>
+<tr>
+<th>En el taller</th>
+<th>En la historia</th>
+<th>En la realidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baliza (micro:bit, pantalla y pulsador en una caja)</td>
+<td>Radiobaliza de emergencia con un fragmento</td>
+<td>Las radiobalizas existen: barcos, aviones y montañeros las llevan para que los localicen</td>
+</tr>
+<tr>
+<td>Brújula (micro:bit en el mini satélite)</td>
+<td>Receptor de radio del equipo de rescate</td>
+<td>Mide la intensidad de la señal, como en la «caza del zorro» de los radioaficionados</td>
+</tr>
+<tr>
+<td>Estación OMEGA (8 bornas y 4 cables)</td>
+<td>La antena de la estación terrena</td>
+<td>La micro:bit comprueba qué bornas están unidas (prueba de continuidad)</td>
+</tr>
+<tr>
+<td>Consola (página web)</td>
+<td>Control de Misión</td>
+<td>Telemetría calculada con datos reales de la órbita de la EEI</td>
+</tr>
+</tbody>
+</table>
+<p>Cada baliza del cuaderno lleva una <strong>transmisión de la tripulación</strong>, una <strong>pista</strong> para encontrar el lugar y un <strong>dato espacial</strong>. Ningún texto depende del orden de la ruta, así que sirve para los 6 recorridos.</p>
+<hr />
+<h2>3. Qué entregar a cada equipo</h2>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cuaderno de misión</strong></td>
+<td>4 páginas A4, impresas a doble cara y grapadas (2 hojas). Cada equipo tiene el suyo, con su ruta. <strong>Pág. 1:</strong> informe de situación, brújula y puestos. <strong>Págs. 2–3:</strong> las 6 balizas con casillas para la orden y el número, y sellos. <strong>Pág. 4:</strong> estación OMEGA, manual de vuelo, las 7 líneas del programa y sellos finales</td>
+</tr>
+<tr>
+<td><strong>Mapa del Parque</strong></td>
+<td>El oficial del museo, con los 6 lugares marcados (sin numerar: el orden lo da el cuaderno)</td>
+</tr>
+<tr>
+<td><strong>Bolígrafo</strong></td>
+<td>Uno por equipo</td>
+</tr>
+<tr>
+<td><strong>Brújula</strong></td>
+<td>La de su número: equipo 1 = MB-09 … equipo 6 = MB-14. Entregadla encendida: muestra <code>EQ1</code>, <code>EQ2</code>…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Puestos a bordo</strong> (se turnan en cada baliza): <strong>Radar</strong> lleva la brújula · <strong>Comandante</strong> anota · <strong>Ingeniería</strong> conecta los cables de OMEGA · <strong>Comunicaciones</strong> escribe en la consola.</p>
+<p><strong>Adulto acompañante:</strong> mantiene al grupo junto y a buen ritmo y cuida las normas del museo. Bajo cada pista tiene, en letra pequeña, el lugar exacto por si se atascan. La brújula y el cuaderno los llevan los niños.</p>
+<hr />
+<h2>4. Cronograma y rutas</h2>
+<table>
+<thead>
+<tr>
+<th>Minutos</th>
+<th>Dónde</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>Open Lab</td>
+<td>Alarma en la consola, historia, puestos y entrega de kits</td>
+</tr>
+<tr>
+<td>4–26</td>
+<td>Parque</td>
+<td>6 balizas, unos 3–4 min cada una contando el camino</td>
+</tr>
+<tr>
+<td>26–31</td>
+<td>Open Lab</td>
+<td>Estación OMEGA (2 estaciones)</td>
+</tr>
+<tr>
+<td>31–38</td>
+<td>Open Lab</td>
+<td>Consola: programa, la EEI vuelve a su órbita, mensaje y certificado</td>
+</tr>
+<tr>
+<td>38–40</td>
+<td>Open Lab</td>
+<td>Sellos, insignia y devolución de la brújula</td>
+</tr>
+</tbody>
+</table>
+<p>Con 6 balizas repartidas por el Parque, el tiempo es ajustado. <strong>Salidas escalonadas de 1–2 min</strong> evitan colas en OMEGA y en la consola. A los 25 min, el monitor de ruta envía al Open Lab a los equipos retrasados y les dicta los fragmentos que falten.</p>
+<p><strong>Circuito:</strong> Explora (ALFA) → Desván (BETA) → Cuerpo Humano (GAMMA) → Titanic (DELTA) → Tocar el cielo (ÉPSILON) → Torre (ZETA) → Explora. Cada equipo empieza en una baliza distinta y sigue el mismo sentido:</p>
+<table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Brújula</th>
+<th>Recorrido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MB-09</td>
+<td>ALFA → BETA → GAMMA → DELTA → ÉPSILON → ZETA</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MB-10</td>
+<td>BETA → GAMMA → DELTA → ÉPSILON → ZETA → ALFA</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MB-11</td>
+<td>GAMMA → DELTA → ÉPSILON → ZETA → ALFA → BETA</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MB-12</td>
+<td>DELTA → ÉPSILON → ZETA → ALFA → BETA → GAMMA</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MB-13</td>
+<td>ÉPSILON → ZETA → ALFA → BETA → GAMMA → DELTA</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MB-14</td>
+<td>ZETA → ALFA → BETA → GAMMA → DELTA → ÉPSILON</td>
+</tr>
+</tbody>
+</table>
+<p>Con menos equipos se usan los cuadernos 1, 2, 3… Lo normal es que no participen 6 a la vez.</p>
+<hr />
+<h2>5. Las balizas en el Parque</h2>
+<table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>Cuidado con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sala Explora</strong></td>
+<td>Es para niños de 3 a 10 años, con sesiones guiadas. <strong>La baliza va en la entrada</strong>, fuera de la sala</td>
+</tr>
+<tr>
+<td><strong>EXPLORA el Desván del Museo</strong></td>
+<td>Tiene franjas horarias. Mejor también en la entrada</td>
+</tr>
+<tr>
+<td><strong>Viaje al Cuerpo Humano</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Titanic</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Tocar el cielo</strong></td>
+<td>Exposición temporal: comprobad que sigue abierta y en qué planta va la baliza</td>
+</tr>
+<tr>
+<td><strong>Torre de Observación</strong></td>
+<td>Fuera, junto a las máquinas; no hace falta subir. Es la única exterior: si llueve, el monitor da el fragmento en la puerta</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Acordad los puntos exactos con el personal del museo y apuntadlos en la chuleta.</li>
+<li>Balizas entre 0,8 y 1,3 m de altura, sin bloquear el paso ni tocar módulos o vitrinas.</li>
+<li>Separadas al menos 12–15 m, o con una pared en medio, para que las brújulas no se confundan.</li>
+</ul>
+<p><strong>Monitores</strong> (mínimo 3): <strong>M1</strong> en el Open Lab (briefing, consola y cierre) · <strong>M2 y M3</strong> en la ruta, repartidos entre las balizas · <strong>M4</strong> en las estaciones OMEGA (recomendable).</p>
+<hr />
+<h2>6. Material técnico</h2>
+<h3>6.1 Las 16 micro:bit V2</h3>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Función</th>
+<th>Programa (<code>.hex</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MB-01 … MB-06</td>
+<td>Balizas ALFA, BETA, GAMMA, DELTA, ÉPSILON y ZETA</td>
+<td><code>baliza-alfa … baliza-zeta</code></td>
+</tr>
+<tr>
+<td>MB-07 y MB-08</td>
+<td>Estaciones OMEGA 1 y 2 (iguales)</td>
+<td><code>omega</code></td>
+</tr>
+<tr>
+<td>MB-09 … MB-14</td>
+<td>Brújulas de los equipos 1 a 6</td>
+<td><code>brujula-equipo1 … brujula-equipo6</code></td>
+</tr>
+<tr>
+<td>MB-15</td>
+<td>Brújula de repuesto</td>
+<td>la del equipo cuya brújula falle</td>
+</tr>
+<tr>
+<td>MB-16</td>
+<td>Base USB del ordenador de la consola (opcional)</td>
+<td><code>base</code></td>
+</tr>
+</tbody>
+</table>
+<p>Para cargar un programa: conecta la micro:bit por USB <strong>con el shield sin alimentación</strong> y arrastra el <code>.hex</code> a la unidad <strong>MICROBIT</strong>. Las dos estaciones OMEGA llevan el mismo <code>omega.hex</code>. El código fuente está en <code>04_Programas_microbit/codigo_fuente</code> (MakeCode, JavaScript).</p>
+<h3>6.2 Baliza (caja IKEA GLIS)</h3>
+<ul>
+<li><strong>Electrónica:</strong> micro:bit V2 en shield Keyestudio, pantalla LCD 1602 I2C (HW-61), pulsador arcade y batería USB.</li>
+<li><strong>Pantalla</strong> → conector <strong>IIC</strong> del shield: <code>20</code>→SDA, <code>19</code>→SCL, <code>V2</code>→VCC, <code>G</code>→GND. <strong>Puente V2 en 5V.</strong></li>
+<li><strong>Pulsador arcade</strong> → pin <strong>1</strong> del shield: <strong>COM</strong> a <code>S</code> y <strong>NO</strong> a <code>G</code>. NC no se usa.</li>
+<li><strong>Comportamiento:</strong> en reposo la pantalla está apagada y la baliza emite su «latido» por radio cada segundo. Al pulsar aparece <code>BALIZA ALFA / Fragmento:</code> y después el comando durante 20 s en dos líneas fijas (<code>ORDEN: IMPULSO</code> / <code>NUMERO: 3</code>). También lo envía por radio a las brújulas pegadas a ella.</li>
+<li><strong>Batería USB:</strong> con modo de baja corriente, o se apagará sola. Probadla 30 min antes.</li>
+<li><strong>Piezas impresas</strong> (<code>05_Impresion3D/balizas</code>): una bandeja por baliza con el marco de la LCD (92 × 52 mm, hueco de 72,4 × 25,4 mm, agujeros a 75 × 31 mm, tornillos M3 de cabeza redonda), el marco de la ranura del shield (corte en la tapa de 61,3 × 13,8 mm), el anillo del pulsador y la placa identificativa.</li>
+</ul>
+<h3>6.3 Brújula (mini satélite)</h3>
+<ul>
+<li><strong>Carcasa</strong> (<code>05_Impresion3D/brujula_satelite</code>): cuerpo + tapa, 4 tornillos M3 × 10. La tapa es igual para todos los equipos (logo del Club Robótica Granada y «CÓDIGO ÓRBITA»).</li>
+<li><strong>Montaje:</strong> la micro:bit entra <strong>a presión</strong> en el marco del frontal, sujeta por 6 nervios laterales. Los botones A y B asoman 0,8 mm por sus huecos (A cuadrado, B redondo) y se pulsan directamente. El portapilas va en la cuna de la tapa, y la tapa tiene una llave: solo cierra con la antena hacia arriba.</li>
+<li><strong>Uso:</strong> al encenderla muestra <code>EQn</code>. Un nivel de luces sube al acercarse a una baliza; a ~1 m parpadean los 25 LED. <strong>B</strong> repasa los fragmentos guardados (complemento; se borran al apagar). <strong>A+B</strong> muestra el número de equipo. <strong>Tocar el logo</strong> muestra la letra de la baliza y la señal, para calibrar.</li>
+<li><strong>Antes de imprimir el cuerpo</strong>, imprimid <code>satelite_prueba.stl</code> y comprobad el ajuste con vuestra micro:bit (parámetro <code>RIB_I</code> si entra muy dura o queda floja).</li>
+</ul>
+<h3>6.4 Estación OMEGA · reto de la antena (×2)</h3>
+<ul>
+<li><strong>Caja:</strong> caja estanca de 140 × 105 mm con dos tapas impresas (<code>05_Impresion3D/omega</code>): arriba, la consola de <strong>8 bornas</strong> (2 filas de 4, agujeros de 7,5 mm); abajo, el marco de la <strong>LCD</strong> con «esero». Las tapas sirven de plantilla para taladrar.</li>
+<li><strong>Dentro:</strong> micro:bit V2 en shield Keyestudio, LCD en el conector IIC (puente V2 en 5V), alimentación por batería USB o jack del shield.</li>
+<li><strong>Bornas:</strong> cada una lleva <strong>un solo cable</strong> (terminal de soldar bajo la tuerca → cable → Dupont hembra) a la patita <strong>S</strong> de su pin. <strong>Nunca a V ni a G.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Borna de arriba</th>
+<th>Pin</th>
+<th>Solución</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>verde (arriba)</td>
+<td>P1</td>
+<td>→ azul (abajo)</td>
+<td>P14</td>
+</tr>
+<tr>
+<td>rojo (arriba)</td>
+<td>P2</td>
+<td>→ amarillo (abajo)</td>
+<td>P13</td>
+</tr>
+<tr>
+<td>amarillo (arriba)</td>
+<td>P8</td>
+<td>→ verde (abajo)</td>
+<td>P15</td>
+</tr>
+<tr>
+<td>azul (arriba)</td>
+<td>P9</td>
+<td>→ rojo (abajo)</td>
+<td>P16</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fila de abajo</strong> (de izquierda a derecha): amarillo · azul · verde · rojo.</li>
+<li><strong>Cómo funciona:</strong> la micro:bit pone a 0 cada pin por turnos y mira qué otros pines bajan a 0 (los demás «escuchan» con su resistencia interna a 1). Así sabe qué borna está unida con cuál. Ningún pin se pone a 1: no hay cortocircuito posible, conecten lo que conecten.</li>
+<li><strong>El reto:</strong> los niños reciben <strong>4 cables</strong> y el protocolo del cuaderno: <em>(1) Ningún cable une dos bornas del mismo color · (2) El rojo de arriba busca el color del Sol · (3) El azul de arriba busca el color de Marte.</em> Con las tres pistas hay una sola solución. La pantalla actúa de marcador: <code>CANALES OK: 2/4</code> (con pitido) hasta acertar; con 4/4 muestra <code>ORDEN: ANTENA</code> / <code>NUMERO: 5</code> y suena la melodía. OMEGA no usa la radio: solo comprueba las conexiones, y el equipo apunta el fragmento en su cuaderno.</li>
+<li><strong>Entre equipos:</strong> quitar los 4 cables. La pantalla vuelve a <code>ANTENA OMEGA / Poned 4 cables</code>.</li>
+</ul>
+<h3>6.5 Radio</h3>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Banda</th>
+<th>Potencia</th>
+<th>Brújula: «aquí»</th>
+<th>Brújula: guardar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>117</td>
+<td>42</td>
+<td>6 (base 7)</td>
+<td>señal &gt; -60</td>
+<td>señal &gt; -65</td>
+</tr>
+</tbody>
+</table>
+<p>Mensajes: <code>B:&lt;letra&gt;</code> (latido) · <code>C:&lt;letra&gt;:&lt;orden&gt;:&lt;número&gt;</code> (fragmento) · <code>OK:&lt;equipo&gt;</code> y <code>M:&lt;equipo&gt;:&lt;texto&gt;</code> (de la base al terminar: <strong>solo los muestra la brújula de ese equipo</strong>).</p>
+<p><strong>Calibración en el museo, con gente:</strong> a 1 m de cada baliza, tocad el logo de la brújula. Si sale menos de −60, recompilad las brújulas con <code>UMBRAL_CERCA</code> y <code>UMBRAL_GUARDAR</code> más bajos.</p>
+<hr />
+<h2>7. Consola de Control de Misión</h2>
+<ul>
+<li><strong>Archivo:</strong> <code>03_Simulador/codigo-orbita-simulador.html</code>. Funciona sin Internet. Chrome o Edge a pantalla completa, en 1 o 2 ordenadores del Open Lab.</li>
+<li><strong>Flujo:</strong> nombre del equipo + <strong>número de equipo (1–6)</strong> → 7 líneas <code>eei.ORDEN(número);</code> → «Compilar y transmitir» → la EEI vuelve a su órbita → mensaje → certificado.</li>
+<li><strong>Errores:</strong> cada línea dice qué falla. Desde el 2.º intento aparece «Pedir ayuda a Control». Acepta minúsculas y tildes.</li>
+<li><strong>Panel del monitor:</strong> <code>Ctrl + Mayús + M</code> o triple clic en «ESA»: nueva misión, sonido, demo, conectar la base (MB-16, opcional) y ver la solución. «Probar con las 6 brújulas» comprueba la radio.</li>
+</ul>
+<hr />
+<h2>8. Lista de comprobación y plan B</h2>
+<p><strong>Día anterior:</strong> programas cargados y micro:bit etiquetadas (MB-01 a MB-16) · baterías cargadas y pilas de repuesto · calibración de radio en el museo · puntos acordados con el personal · cuadernos impresos a doble cara y grapados · mapas marcados · chuleta impresa para cada monitor · consola probada.</p>
+<p><strong>30 min antes:</strong> balizas colocadas (pulsar cada una y comprobar la pantalla) · 6 brújulas encendidas (<code>EQ1</code>…<code>EQ6</code>) · OMEGA sin cables · consola en «Nueva misión» · kits, sellos e insignias.</p>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falla una brújula</td>
+<td>MB-15 con el programa de ese equipo; los fragmentos siguen en el cuaderno</td>
+</tr>
+<tr>
+<td>Falla una baliza</td>
+<td>El monitor dicta la orden y el número (chuleta)</td>
+</tr>
+<tr>
+<td>OMEGA no responde</td>
+<td>El monitor da <code>ANTENA 5</code> tras comprobar que el equipo ha resuelto las pistas</td>
+</tr>
+<tr>
+<td>Falla la consola</td>
+<td>Validar el cuaderno con la solución de la chuleta y dar el certificado</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Archivos:</strong> <code>01_Documentos</code> (guía, chuleta del monitor, cuadernos de misión) · <code>02_Infografias</code> (ficha técnica e infografía) · <code>03_Simulador</code> · <code>04_Programas_microbit</code> (<code>.hex</code> y código fuente) · <code>05_Impresion3D</code> (balizas, brújula, OMEGA, insignia).</p></body></html>
