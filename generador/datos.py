@@ -48,13 +48,12 @@ BALIZAS = {
                  "espacio… ¡como esta misión!",
            dato="Un traje para salir de la estación es como una pequeña nave: da aire y protege del frío, "
                 "del calor y de las partículas que viajan por el espacio."),
- "Z": dict(nombre="ZETA", griego="ζ", lugar="Exterior, junto a la Torre de Observación (zona de máquinas)",
+ "Z": dict(nombre="ZETA", griego="ζ", lugar="Exterior, cerca de la Torre de Observación",
            lugar_corto="Torre de Observación", orden="ALTITUD", numero="415", paso=4, mb="MB-06",
            transmision="«Este fragmento está junto a lo más alto del Parque: las antenas se "
                        "colocan arriba para que su señal llegue más lejos.»",
-           pista="Una torre de 50 metros desde la que se ven Sierra Nevada y la Vega de Granada. A sus pies hay "
-                 "máquinas para jugar a ser ingenieros, como una excavadora. La baliza está junto a las "
-                 "máquinas: no hace falta subir.",
+           pista="Una torre de 50 metros desde la que se ven Sierra Nevada y la Vega de Granada. "
+                 "La baliza está cerca de la torre: no hace falta subir.",
            dato="La EEI vuela unas 8 000 veces más alto que lo que mide esta torre."),
 }
 CIRCUITO = ["A", "B", "G", "D", "E", "Z"]          # sentido del recorrido

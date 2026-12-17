@@ -102,7 +102,7 @@ Con menos equipos se usan los cuadernos 1, 2, 3… Lo normal es que no participe
 | **Viaje al Cuerpo Humano** | — |
 | **Titanic** | — |
 | **Tocar el cielo** | Exposición temporal: comprobad que sigue abierta y en qué planta va la baliza |
-| **Torre de Observación** | Fuera, junto a las máquinas; no hace falta subir. Es la única exterior: si llueve, el monitor da el fragmento en la puerta |
+| **Torre de Observación** | Fuera, cerca de la torre; no hace falta subir. Es la única exterior: si llueve, el monitor da el fragmento en la puerta |
 
 - Acordad los puntos exactos con el personal del museo y apuntadlos en la chuleta.
 - Balizas entre 0,8 y 1,3 m de altura, sin bloquear el paso ni tocar módulos o vitrinas.

@@ -23,9 +23,9 @@ BAL_EN = {
            transmision='“This fragment rests among meteorites and spacesuits, next to those who dreamed, like us, of exploring space.”',
            pista='Meteorites that tell how the Solar System was born, suits from the space race and the telescope of an engineer from Granada. It is the museum exhibition about exploring space… just like this mission!',
            dato='A suit for going outside the station is like a small spacecraft: it gives air and protects from cold, heat and the particles travelling through space.'),
- 'Z': dict(lugar='Outdoors, next to the Observation Tower (machines area)', corto='Observation Tower',
+ 'Z': dict(lugar='Outdoors, near the Observation Tower', corto='Observation Tower',
            transmision='“This fragment is next to the highest point in the Park: antennas are placed high up so their signal travels further.”',
-           pista='A 50-metre tower with views of Sierra Nevada and the Vega de Granada. At its foot there are machines to play at being engineers, such as an excavator. The beacon is next to the machines: no need to go up.',
+           pista='A 50-metre tower with views of Sierra Nevada and the Vega de Granada. The beacon is near the tower: no need to go up.',
            dato='The ISS flies about 8,000 times higher than this tower.'),
 }
 PISTAS_EN = ['No wire joins two terminals of the same colour.', 'The top red one looks for the colour of the Sun.', 'The top blue one looks for the colour of Mars.']
@@ -194,7 +194,7 @@ def crear(G):
      + cj('ojo', ul(['<b>Explora Room</b> is for children aged 3 to 10, with guided sessions: the beacon goes <b>at the entrance</b>, outside the room.',
                      '<b>EXPLORA the Museum Attic</b> has time slots: better at the entrance too.',
                      '<b>Touch the sky</b> is a temporary exhibition: check that it is still open and on which floor the beacon goes.',
-                     '<b>Observation Tower</b>: outdoors, next to the machines; no need to go up. It is the only outdoor beacon: if it rains, the instructor gives the fragment at the door.']), 'Watch out for')
+                     '<b>Observation Tower</b>: outdoors, near the tower; no need to go up. It is the only outdoor beacon: if it rains, the instructor gives the fragment at the door.']), 'Watch out for')
      + h3('How to place them')
      + ul(['Agree the exact spots with the museum staff and write them in the instructor’s cheat sheet.', 'Between 0.8 and 1.3 m high, without blocking the way or touching exhibits.', 'At least 12–15 m apart, or with a wall in between, so the compasses don’t get confused.'])
      + h2('What a beacon does')

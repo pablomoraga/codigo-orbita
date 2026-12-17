@@ -164,7 +164,7 @@ pagina('balizas.html',
  + caja('ojo', ul(['<b>Sala Explora</b> es para niños de 3 a 10 años, con sesiones guiadas: la baliza va <b>en la entrada</b>, fuera de la sala.',
                    '<b>EXPLORA el Desván del Museo</b> tiene franjas horarias: mejor también en la entrada.',
                    '<b>Tocar el cielo</b> es una exposición temporal: comprobad que sigue abierta y en qué planta va la baliza.',
-                   '<b>Torre de Observación</b>: fuera, junto a las máquinas; no hace falta subir. Es la única exterior: si llueve, el monitor da el fragmento en la puerta.']),
+                   '<b>Torre de Observación</b>: fuera, cerca de la torre; no hace falta subir. Es la única exterior: si llueve, el monitor da el fragmento en la puerta.']),
         'Cuidado con')
  + h3('Cómo colocarlas')
  + ul(['Acordad los puntos exactos con el personal del museo y apuntadlos en la chuleta del monitor.',
