@@ -4,28 +4,22 @@ The workshop materials themselves (mission notebooks, beacon screens, console) a
 
 BAL_EN = {
  'A': dict(lugar='Explora Room (at the entrance, outside the room)', corto='Explora Room',
-           transmision='“We sent this fragment to the corner of the museum for its youngest explorers. There you learn by touching and trying… just like we learn up here.”',
-           pista='A room for the smallest scientists, aged 3 to 10: a locomotive moves, a city is built and you play with magnets and scales. Its name is exactly what you are doing right now.',
+           transmision='“This fragment is in the museum’s corner for its youngest explorers, aged 3 to 10: a locomotive moves, a city is built and you play with magnets. Its name is exactly what you are doing right now.”',
            dato='Hundreds of experiments are carried out on the ISS that would be impossible on Earth, because everything floats up there.'),
  'B': dict(lugar='EXPLORA the Museum Attic (at the entrance)', corto='Museum Attic',
-           transmision='“This fragment is hidden among old objects. A little over a century ago radio was a new invention… and today it lets us talk to you from space.”',
-           pista='In old houses, things no longer used are kept right at the top, under the roof. The museum has that place too, full of strange objects: guess what they are and what they were for.',
+           transmision='“We hid this fragment where things no longer used are kept: right at the top, under the museum roof, among old and strange objects. Can you guess what they were for?”',
            dato='Radio waves travel at the speed of light: 300,000 kilometres in a single second.'),
  'G': dict(lugar='Journey through the Human Body pavilion', corto='Human Body',
-           transmision='“This fragment is where the human body is studied. Up here, without gravity, our muscles and bones get weaker, so we check them every day.”',
-           pista='A journey without leaving the museum: it starts in a cell, goes through the skin, the heart and the lungs, and ends in the brain. On the way there is a whale skeleton and animal hearts.',
+           transmision='“This fragment is on a journey that starts in a cell, goes through the skin, the heart and the lungs, and ends in the brain. On the way you will see a whale skeleton.”',
            dato='To stay strong, ISS astronauts exercise for about 2 hours a day.'),
  'D': dict(lugar='Exhibition “Titanic. Lessons from the great tragedy”', corto='Titanic',
-           transmision='“For this fragment we chose a place that reminds us how important it is to call for help by radio in time.”',
-           pista='It was the most famous ship of its time and it sank on its maiden voyage, in 1912. The museum has a 12-metre model of it, longer than a bus.',
+           transmision='“This fragment is next to the most famous ship of its time, which sank on its maiden voyage in 1912. Look for its 12-metre model, longer than a bus.”',
            dato='On the night of the sinking, the Titanic called for help by radio and the Carpathia came to rescue the survivors.'),
  'E': dict(lugar='Exhibition “Touch the sky. Exploring space”', corto='Touch the Sky',
-           transmision='“This fragment rests among meteorites and spacesuits, next to those who dreamed, like us, of exploring space.”',
-           pista='Meteorites that tell how the Solar System was born, suits from the space race and the telescope of an engineer from Granada. It is the museum exhibition about exploring space… just like this mission!',
+           transmision='“This fragment rests among meteorites that tell how the Solar System was born and suits of the first astronauts. Look for the museum exhibition about exploring space.”',
            dato='A suit for going outside the station is like a small spacecraft: it gives air and protects from cold, heat and the particles travelling through space.'),
  'Z': dict(lugar='Outdoors, near the Observation Tower', corto='Observation Tower',
-           transmision='“This fragment is next to the highest point in the Park: antennas are placed high up so their signal travels further.”',
-           pista='A 50-metre tower with views of Sierra Nevada and the Vega de Granada. The beacon is near the tower: no need to go up.',
+           transmision='“This fragment is next to the highest point in the Park: a 50-metre tower with views of Sierra Nevada. Antennas are placed high up to reach far, but there is no need to go up: the beacon is near the tower.”',
            dato='The ISS flies about 8,000 times higher than this tower.'),
 }
 PISTAS_EN = ['No wire joins two terminals of the same colour.', 'The top red one looks for the colour of the Sun.', 'The top blue one looks for the colour of Mars.']
@@ -183,9 +177,9 @@ def crear(G):
     for k in CIRCUITO:
         b = BALIZAS[k]; t = BAL_EN[k]
         tarj += ('<article class="baliza"><div class="baliza-h"><span class="gr">%s</span><div><b>%s</b><span>%s · %s</span></div></div>'
-                 '<div class="baliza-b"><p><span class="et">Where it is</span>%s</p><p><span class="et">Crew transmission</span><i>%s</i></p>'
-                 '<p><span class="et">Notebook clue</span>%s</p><p><span class="et">Space fact</span>%s</p></div></article>') % (
-            b['griego'], b['nombre'], b['mb'], t['corto'], e(t['lugar']), e(t['transmision']), e(t['pista']), e(t['dato']))
+                 '<div class="baliza-b"><p><span class="et">Where it is</span>%s</p><p><span class="et">Transmission and clue (notebook)</span><i>%s</i></p>'
+                 '<p><span class="et">Space fact</span>%s</p></div></article>') % (
+            b['griego'], b['nombre'], b['mb'], t['corto'], e(t['lugar']), e(t['transmision']), e(t['dato']))
     C['balizas.html'] = (
      '<p class="intro">Six radio beacons spread around the Parque de las Ciencias. Each one keeps a program fragment and sends a radio “heartbeat” every second so the compasses can find it.</p>'
      + '<div class="galeria">' + figsvg(svg.ilus_baliza(), 'A beacon: box with screen, name plate and arcade button.')

@@ -152,9 +152,9 @@ tarjetas_balizas = ''
 for k in CIRCUITO:
     b = BALIZAS[k]
     tarjetas_balizas += ('<article class="baliza"><div class="baliza-h"><span class="gr">%s</span><div><b>%s</b><span>%s · %s</span></div></div>'
-                         '<div class="baliza-b"><p><span class="et">Dónde está</span>%s</p><p><span class="et">Transmisión de la tripulación</span><i>%s</i></p>'
-                         '<p><span class="et">Pista del cuaderno</span>%s</p><p><span class="et">Dato espacial</span>%s</p></div></article>') % (
-        b['griego'], b['nombre'], b['mb'], b['lugar_corto'], e(b['lugar']), e(b['transmision']), e(b['pista']), e(b['dato']))
+                         '<div class="baliza-b"><p><span class="et">Dónde está</span>%s</p><p><span class="et">Transmisión y pista (cuaderno)</span><i>%s</i></p>'
+                         '<p><span class="et">Dato espacial</span>%s</p></div></article>') % (
+        b['griego'], b['nombre'], b['mb'], b['lugar_corto'], e(b['lugar']), e(b['transmision']), e(b['dato']))
 pagina('balizas.html',
  '<p class="intro">Seis radiobalizas repartidas por el Parque de las Ciencias. Cada una guarda un fragmento del programa y emite un «latido» de radio cada segundo para que las brújulas la encuentren.</p>'
  + '<div class="galeria">' + figsvg(svg.ilus_baliza(), 'Una baliza: caja con pantalla, placa con su nombre y pulsador arcade.')

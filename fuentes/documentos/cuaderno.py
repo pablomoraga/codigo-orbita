@@ -69,8 +69,7 @@ def bloque_baliza(k, letra):
  <div class="bnum"><small>BALIZA</small><b>{k}</b><span>de 6</span></div>
  <div class="bbody">
   <div class="btit"><span class="gr">{b["griego"]}</span> RADIOBALIZA {b["nombre"]}</div>
-  <div class="tx"><span class="tl">TRANSMISIÓN EEI › TIERRA</span>{esc(b["transmision"])}</div>
-  <div class="pi"><span class="tl">PISTA PARA ENCONTRARLA</span>{esc(b["pista"])}</div>
+  <div class="tx"><span class="tl">TRANSMISIÓN EEI › TIERRA · PISTA</span>{esc(b["transmision"])}</div>
   <div class="campos"><div><label>ORDEN</label>{cajas(10)}</div><div><label>NÚMERO</label>{cajas(3)}</div></div>
   <div class="dato">🛰 <b>Dato espacial:</b> {esc(b["dato"])}</div>
   <div class="ad">Solo para el adulto, si os atascáis: {esc(b["lugar"])}.</div>
@@ -128,7 +127,7 @@ table{border-collapse:collapse;width:100%}
 .bnum b{display:block;font-family:"Poppins";font-size:26pt;line-height:1;color:#0b1d3a}
 .btit{font-weight:700;font-size:11pt;letter-spacing:.06em;color:#0b1d3a;margin-bottom:1mm}
 .btit .gr{display:inline-block;width:6.4mm;height:6.4mm;line-height:6.4mm;text-align:center;border-radius:50%;background:#35c4f0;color:#0b1d3a;font-size:10pt;margin-right:1mm}
-.tx{background:#0b1d3a;color:#d5e1ec;border-radius:1.6mm;padding:1.4mm 2.4mm;font-size:8.2pt;line-height:1.35;margin-bottom:1.4mm;font-style:italic}
+.tx{background:#0b1d3a;color:#e6eef6;border-radius:1.6mm;padding:1.8mm 2.6mm;font-size:10.4pt;line-height:1.35;margin-bottom:1.4mm;font-style:italic}
 .tx .tl{color:#35c4f0;font-style:normal}
 .pi{font-size:9pt;line-height:1.38;margin-bottom:1.4mm}
 .campos{display:flex;gap:5mm;align-items:center;margin:.8mm 0 1.3mm}

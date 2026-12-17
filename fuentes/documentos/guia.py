@@ -52,7 +52,7 @@ Las letras de las balizas no siguen el orden del manual a propósito: los equipo
 | Estación OMEGA (8 bornas y 4 cables) | La antena de la estación terrena | La micro:bit comprueba qué bornas están unidas (prueba de continuidad) |
 | Consola (página web) | Control de Misión | Telemetría calculada con datos reales de la órbita de la EEI |
 
-Cada baliza del cuaderno lleva una **transmisión de la tripulación**, una **pista** para encontrar el lugar y un **dato espacial**. Ningún texto depende del orden de la ruta, así que sirve para los 6 recorridos.
+Cada baliza del cuaderno lleva una **transmisión de la tripulación** que incluye la **pista** para encontrar el lugar, y un **dato espacial**. Ningún texto depende del orden de la ruta, así que sirve para los 6 recorridos.
 
 ---
 

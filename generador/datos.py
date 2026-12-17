@@ -10,50 +10,36 @@ MAX_EQUIPOS = 6
 BALIZAS = {
  "A": dict(nombre="ALFA", griego="α", lugar="Sala Explora (en la entrada, fuera de la sala)",
            lugar_corto="Sala Explora", orden="IMPULSO", numero="3", paso=3, mb="MB-01",
-           transmision="«Enviamos este fragmento al rincón de los exploradores más jóvenes del museo. "
-                       "Allí se aprende tocando y probando… igual que aprendemos nosotros aquí arriba.»",
-           pista="Una sala para los científicos más pequeños, de 3 a 10 años: allí se mueve una locomotora, "
-                 "se construye una ciudad y se juega con imanes y balanzas. Su nombre es justo lo que estáis "
-                 "haciendo ahora mismo.",
+           transmision="«Este fragmento está en el rincón del museo para los exploradores más pequeños, de 3 a 10 años: allí se mueve una locomotora, se construye una ciudad y se juega con imanes. Su nombre es justo lo que estáis haciendo ahora.»",
+           pista="Este fragmento está en el rincón del museo para los exploradores más pequeños, de 3 a 10 años: allí se mueve una locomotora, se construye una ciudad y se juega con imanes. Su nombre es justo lo que estáis haciendo ahora.",
            dato="En la EEI se hacen cientos de experimentos que en la Tierra serían imposibles, porque allí "
                 "todo flota."),
  "B": dict(nombre="BETA", griego="β", lugar="EXPLORA el Desván del Museo (en la entrada)",
            lugar_corto="Desván del Museo", orden="VELOCIDAD", numero="28", paso=5, mb="MB-02",
-           transmision="«Este fragmento está escondido entre objetos antiguos. Hace poco más de un siglo, "
-                       "la radio era un invento nuevo… y hoy nos permite hablar con vosotros desde el espacio.»",
-           pista="En las casas antiguas, lo que ya no se usa se guarda arriba del todo, bajo el tejado. "
-                 "El museo también tiene ese lugar, lleno de objetos raros para adivinar qué son y para qué servían.",
+           transmision="«Escondimos este fragmento donde se guarda lo que ya no se usa: arriba del todo, bajo el tejado del museo, entre objetos antiguos y raros. ¿Adivináis para qué servían?»",
+           pista="Escondimos este fragmento donde se guarda lo que ya no se usa: arriba del todo, bajo el tejado del museo, entre objetos antiguos y raros. ¿Adivináis para qué servían?",
            dato="Las ondas de radio viajan a la velocidad de la luz: 300 000 kilómetros en un solo segundo."),
  "G": dict(nombre="GAMMA", griego="γ", lugar="Pabellón Viaje al Cuerpo Humano",
            lugar_corto="Viaje al Cuerpo Humano", orden="ORIENTAR", numero="90", paso=2, mb="MB-03",
-           transmision="«Este fragmento está donde se estudia el cuerpo humano. Aquí arriba, sin gravedad, "
-                       "nuestros músculos y huesos se debilitan, así que lo vigilamos cada día.»",
-           pista="Un viaje sin salir del museo: empieza en una célula, pasa por la piel, el corazón y los pulmones, "
-                 "y termina en el cerebro. Por el camino hay un esqueleto de ballena y corazones de animales.",
+           transmision="«Este fragmento está en un viaje que empieza en una célula, pasa por la piel, el corazón y los pulmones y termina en el cerebro. Por el camino veréis un esqueleto de ballena.»",
+           pista="Este fragmento está en un viaje que empieza en una célula, pasa por la piel, el corazón y los pulmones y termina en el cerebro. Por el camino veréis un esqueleto de ballena.",
            dato="Para mantenerse fuertes, los astronautas de la EEI hacen unas 2 horas de ejercicio al día."),
  "D": dict(nombre="DELTA", griego="δ", lugar="Exposición «Titanic. Enseñanzas de la gran tragedia»",
            lugar_corto="Titanic", orden="VUELTAS", numero="16", paso=6, mb="MB-04",
-           transmision="«Para este fragmento elegimos un lugar que recuerda lo importante que es pedir "
-                       "ayuda por radio a tiempo.»",
-           pista="Fue el barco más famoso de su época y se hundió en su primer viaje, en 1912. En el museo hay "
-                 "una maqueta suya de 12 metros, más larga que un autobús.",
+           transmision="«Este fragmento está junto al barco más famoso de su época, que se hundió en su primer viaje en 1912. Buscad su maqueta de 12 metros, más larga que un autobús.»",
+           pista="Este fragmento está junto al barco más famoso de su época, que se hundió en su primer viaje en 1912. Buscad su maqueta de 12 metros, más larga que un autobús.",
            dato="La noche del naufragio, el Titanic pidió auxilio por radio y el barco Carpathia acudió a "
                 "rescatar a los supervivientes."),
  "E": dict(nombre="ÉPSILON", griego="ε", lugar="Exposición «Tocar el cielo. Explorar el espacio»",
            lugar_corto="Tocar el cielo", orden="ENERGIA", numero="100", paso=1, mb="MB-05",
-           transmision="«Este fragmento descansa entre meteoritos y trajes espaciales, junto a quienes "
-                       "soñaron, como nosotros, con explorar el espacio.»",
-           pista="Meteoritos que cuentan cómo nació el Sistema Solar, trajes de la carrera espacial y el "
-                 "telescopio de un ingeniero granadino. Es la exposición del museo dedicada a explorar el "
-                 "espacio… ¡como esta misión!",
+           transmision="«Este fragmento descansa entre meteoritos que cuentan cómo nació el Sistema Solar y trajes de los primeros astronautas. Buscad la exposición del museo dedicada a explorar el espacio.»",
+           pista="Este fragmento descansa entre meteoritos que cuentan cómo nació el Sistema Solar y trajes de los primeros astronautas. Buscad la exposición del museo dedicada a explorar el espacio.",
            dato="Un traje para salir de la estación es como una pequeña nave: da aire y protege del frío, "
                 "del calor y de las partículas que viajan por el espacio."),
  "Z": dict(nombre="ZETA", griego="ζ", lugar="Exterior, cerca de la Torre de Observación",
            lugar_corto="Torre de Observación", orden="ALTITUD", numero="415", paso=4, mb="MB-06",
-           transmision="«Este fragmento está junto a lo más alto del Parque: las antenas se "
-                       "colocan arriba para que su señal llegue más lejos.»",
-           pista="Una torre de 50 metros desde la que se ven Sierra Nevada y la Vega de Granada. "
-                 "La baliza está cerca de la torre: no hace falta subir.",
+           transmision="«Este fragmento está junto a lo más alto del Parque: una torre de 50 metros con vistas a Sierra Nevada. Las antenas se ponen en alto para llegar lejos, pero no hace falta subir: la baliza está cerca de la torre.»",
+           pista="Este fragmento está junto a lo más alto del Parque: una torre de 50 metros con vistas a Sierra Nevada. Las antenas se ponen en alto para llegar lejos, pero no hace falta subir: la baliza está cerca de la torre.",
            dato="La EEI vuela unas 8 000 veces más alto que lo que mide esta torre."),
 }
 CIRCUITO = ["A", "B", "G", "D", "E", "Z"]          # sentido del recorrido
