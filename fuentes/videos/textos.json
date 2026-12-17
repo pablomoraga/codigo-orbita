@@ -1,0 +1,60 @@
+{
+ "es": {
+  "top_i": "TRANSMISIÓN ENTRANTE · EEI → TIERRA",
+  "top_f": "ENLACE RESTABLECIDO · EEI → TIERRA",
+  "alt": "ALTITUD",
+  "dec": ",",
+  "alert_i": "⚠ ALERTA · TORMENTA SOLAR",
+  "alert_f": "✔ PROGRAMA RECIBIDO",
+  "nominal": "✔ ÓRBITA NOMINAL · ENLACE RESTABLECIDO",
+  "who": "▶ TRIPULACIÓN DE LA EEI",
+  "tag_i": "&gt; eei.estado = \"FUERA DE ÓRBITA\"",
+  "tag_f": "&gt; eei.estado = \"EN ÓRBITA\"",
+  "cred": "Una misión creada por el <b>Club Robótica Granada</b><br>para <b>ESERO Spain</b>",
+  "done": "MISIÓN CUMPLIDA",
+  "h1": "Código <em>Órbita</em>",
+  "frag": "FRAG",
+  "line": "fragmento",
+  "mi": [
+   "Aquí la tripulación de la Estación Espacial Internacional. Una tormenta solar ha borrado nuestro programa de órbita.",
+   "Estamos perdiendo altura. Antes de quedarnos a oscuras, partimos el programa de rescate en 7 fragmentos y los enviamos a la Tierra.",
+   "Seis han llegado a radiobalizas escondidas en el Parque de las Ciencias. El séptimo está atrapado en la estación OMEGA: su antena se ha desconectado.",
+   "Usad vuestra brújula de radio: cuantas más luces se encienden, más cerca estáis. Reunid los 7 fragmentos y enviadnos el programa.",
+   "Contamos con vosotros, equipo de rescate. Corto y cambio."
+  ],
+  "mf": [
+   "Aquí la tripulación de la Estación Espacial Internacional. Hemos recibido vuestro programa: la estación vuelve a su órbita.",
+   "Habéis rastreado las radiobalizas, reparado la antena OMEGA y programado el rescate como un auténtico Control de Misión.",
+   "Desde 400 km de altura: ¡gracias, equipo de rescate! Corto y cambio."
+  ]
+ },
+ "en": {
+  "top_i": "INCOMING TRANSMISSION · ISS → EARTH",
+  "top_f": "LINK RESTORED · ISS → EARTH",
+  "alt": "ALTITUDE",
+  "dec": ".",
+  "alert_i": "⚠ ALERT · SOLAR STORM",
+  "alert_f": "✔ PROGRAM RECEIVED",
+  "nominal": "✔ NOMINAL ORBIT · LINK RESTORED",
+  "who": "▶ ISS CREW",
+  "tag_i": "&gt; iss.status = \"OUT OF ORBIT\"",
+  "tag_f": "&gt; iss.status = \"IN ORBIT\"",
+  "cred": "A mission created by <b>Club Robótica Granada</b><br>for <b>ESERO Spain</b>",
+  "done": "MISSION ACCOMPLISHED",
+  "h1": "Code <em>Orbit</em>",
+  "frag": "PART",
+  "line": "fragment",
+  "mi": [
+   "This is the crew of the International Space Station. A solar storm has wiped out our orbit program.",
+   "We are losing altitude. Before we lost power, we split the rescue program into 7 fragments and sent them down to Earth.",
+   "Six have reached radio beacons hidden around the Science Park. The seventh is stuck in the OMEGA station: its antenna has been disconnected.",
+   "Use your radio compass: the more lights come on, the closer you are. Collect the 7 fragments and send us the program.",
+   "We are counting on you, rescue team. Over and out."
+  ],
+  "mf": [
+   "This is the crew of the International Space Station. We have received your program: the station is returning to its orbit.",
+   "You tracked down the radio beacons, repaired the OMEGA antenna and programmed the rescue like a real Mission Control.",
+   "From 400 kilometres up: thank you, rescue team! Over and out."
+  ]
+ }
+}

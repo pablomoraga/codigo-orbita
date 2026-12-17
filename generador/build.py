@@ -66,8 +66,8 @@ SECCIONES = [  # (archivo, número, título corto, icono, descripción)
  ('programas.html', '07', 'Programas micro:bit', 'chip', 'Las 16 micro:bit, sus archivos .hex, el código fuente y la radio.'),
  ('impresion-3d.html', '08', 'Impresión 3D', 'cubo', 'Bandejas de las balizas, carcasa de la brújula y tapas de OMEGA.'),
  ('sesion.html', '09', 'Organizar la sesión', 'equipo', 'Material por equipo, puestos, monitores, rutas, lista de comprobación y plan B.'),
- ('soluciones.html', '10', 'Soluciones para monitores', 'candado', 'Código final, solución de OMEGA y tabla rápida. No enseñar a los equipos.'),
- ('descargas.html', '11', 'Descargas', 'descarga', 'Cuadernos, chuleta, guía, infografías, programas, STL y el paquete completo.'),
+ ('material.html', '10', 'Material y compra', 'material', 'Lista completa de lo que hay que comprar, imprimir y preparar, con cantidades.'),
+ ('descargas.html', '11', 'Descargas', 'descarga', 'Cuadernos de misión, infografías, vídeos, consola, programas y piezas 3D.'),
 ]
 CONTENIDO = {}
 
@@ -111,7 +111,7 @@ pagina('mision.html',
    '<div>%s<h3>La EEI</h3><p>Cada baliza trae un dato real del espacio: altura, velocidad, ejercicio de los astronautas, trajes…</p></div></div>' % (
        icon('antena', 26), icon('consola', 26), icon('chip', 26), icon('globo', 26))
  + h2('Vídeo de cierre: misión cumplida')
- + P('Cuando el último equipo ha devuelto la EEI a su órbita en la consola, se proyecta el vídeo de cierre (48 s): la estación confirma el programa, recupera altitud y la tripulación da las gracias al equipo de rescate.')
+ + P('Cuando el último equipo ha devuelto la EEI a su órbita en la consola, se proyecta el vídeo de cierre (47 s): la estación confirma el programa, recupera altitud y la tripulación da las gracias al equipo de rescate.')
  + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-mision-cumplida.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-mision-cumplida.mp4" type="video/mp4"></video><figcaption>Enlace restablecido: misión cumplida. <a href="%s06_Videos/codigo-orbita-mision-cumplida.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
  + caja('sabias', P('La EEI vuela a unos 400 km de altura y a unos 28 000 km/h: por eso da unas 16 vueltas a la Tierra cada día. '
                     'Esos números reales son precisamente algunos de los fragmentos del programa (ALTITUD, VELOCIDAD, VUELTAS).'))
@@ -173,8 +173,8 @@ pagina('balizas.html',
  + h2('Qué hace una baliza')
  + ol(['En reposo la pantalla está apagada y la baliza emite su latido de radio <code>B:&lt;letra&gt;</code> cada segundo.',
        'Al pulsar el botón grande aparece ' + lcd('BALIZA ALFA', 'Fragmento:') + ' con un pitido y la letra en la matriz de la micro:bit.',
-       'A los 2,5 s muestra el fragmento durante 20 s, en dos líneas fijas: ' + lcd('ORDEN: IMPULSO', 'NUMERO: 3'),
-       'También lo envía por radio (<code>C:A:IMPULSO:3</code>): solo lo guardan las brújulas que están pegadas a la baliza.'])
+       'A los 2,5 s muestra el fragmento durante 20 s, en dos líneas fijas: ' + lcd('ORDEN: ???????', 'NUMERO: ??'),
+       'También lo envía por radio (<code>C:A:&lt;orden&gt;:&lt;número&gt;</code>): solo lo guardan las brújulas que están pegadas a la baliza.'])
  + h2('Montaje y conexiones')
  + caja('material', ul(['Caja IKEA GLIS (tapa con ranura para la pantalla y agujero para el pulsador)', 'micro:bit V2 en shield Keyestudio V2',
                         'Pantalla LCD 1602 I2C (HW-61)', 'Pulsador arcade', 'Batería USB con modo de baja corriente', 'Piezas impresas de la bandeja (ver Impresión 3D)']))
@@ -234,7 +234,7 @@ pagina('omega.html',
      ['Un cable une dos bornas de la misma fila, o una borna tiene dos cables', lcd('CABLE MAL PUESTO', 'Une arriba-abajo')],
      ['Faltan cables', lcd('Cables: 2/4', 'Faltan cables')],
      ['4 cables, no todos bien', lcd('CANALES OK: 2/4', 'Revisad pistas') + ' con pitido'],
-     ['¡Resuelto!', lcd('ORDEN: ANTENA', 'NUMERO: 5') + ' y suena la melodía']])
+     ['¡Resuelto!', lcd('ORDEN: ???????', 'NUMERO: ??') + ' (el séptimo fragmento) y suena la melodía']])
  + P('El equipo apunta el fragmento en su cuaderno. Entre equipos se quitan los 4 cables y la pantalla vuelve a «ANTENA OMEGA».')
  + h2('Cómo sabe la micro:bit qué bornas están unidas')
  + figsvg(svg.escaneo(), '')
@@ -249,7 +249,7 @@ pagina('omega.html',
        'Dentro: micro:bit V2 en shield Keyestudio, LCD en el conector IIC (puente V2 en 5V), alimentación por batería USB o por el jack del shield.',
        'Cada borna: terminal de soldar bajo la tuerca → cable → Dupont hembra a la patita <b>S</b> de su pin.',
        'Pines libres elegidos: 1, 2, 8, 9, 13, 14, 15 y 16. No se usan 0 (altavoz), 3, 4, 6, 7 y 10 (matriz de LED), 5 y 11 (botones), 12 (reservado) ni 19 y 20 (I2C de la pantalla).'])
- + P('La solución está en <a href="soluciones.html">Soluciones para monitores</a>.')
+ + P('La solución no se publica en la web: está en la chuleta del monitor, que el equipo organizador reparte aparte.')
 )
 
 # =================================================================== 06 · CONSOLA
@@ -265,7 +265,7 @@ pagina('consola.html',
        'Escribe las 7 líneas <code>eei.ORDEN(número);</code> en el orden del manual de vuelo y pulsa <b>Compilar y transmitir</b>.',
        'Si algo falla, cada línea dice qué pasa: orden que no existe, orden en el paso equivocado o número que no cuadra. Desde el 2.º intento aparece «Pedir ayuda a Control». Acepta minúsculas y tildes.',
        'Con el programa correcto la EEI vuelve a su órbita, el equipo envía un mensaje a la tripulación y aparece su certificado.'])
- + fig('img/capturas/sim-error.jpg', 'Consola con diagnóstico de errores', 'Diagnóstico línea a línea: aquí dos órdenes están cambiadas de paso y un número no cuadra.', 'lamina captura')
+ + fig('img/capturas/sim-error.jpg', 'Consola con diagnóstico de errores', 'Si algo falla, cada línea explica qué pasa (el código está difuminado para no desvelar la solución).', 'lamina captura')
  + fig('img/capturas/sim-exito.jpg', 'EEI en órbita nominal', '¡Órbita recuperada! Enlace restablecido y mensaje a la tripulación.', 'lamina captura')
  + h2('Panel del monitor')
  + P('Se abre con <code>Ctrl + Mayús + M</code> o con un triple clic en «ESA». Desde ahí: nueva misión, sonido, demo, ver la solución, '
@@ -286,7 +286,7 @@ for q in range(1, 7):
 hex_rows.append(['MB-15', 'Brújula de repuesto', 'la del equipo cuya brújula falle'])
 hex_rows.append(['MB-16', 'Base USB de la consola (opcional)', '<a href="%s04_Programas_microbit/base.hex" download>base.hex</a>' % DL])
 fuentes = ''
-for f, t in (('baliza.ts', 'Baliza (datos de ALFA)'), ('brujula.ts', 'Brújula (equipo 1)'), ('omega.ts', 'Estación OMEGA'), ('base.ts', 'Base USB')):
+for f, t in (('brujula.ts', 'Brújula (equipo 1)'), ('base.ts', 'Base USB')):
     src = open(os.path.join(AQUI, 'estaticos', 'descargas', '04_Programas_microbit', 'codigo_fuente', f), encoding='utf-8').read()
     fuentes += '<details class="ver"><summary>%s · <code>%s</code></summary><pre class="code"><code>%s</code></pre></details>' % (t, f, e(src))
 pagina('programas.html',
@@ -358,11 +358,11 @@ pagina('sesion.html',
  + P('<b>Adulto acompañante:</b> mantiene al grupo junto y a buen ritmo y cuida las normas del museo. Bajo cada pista tiene, en letra pequeña, el lugar exacto por si se atascan. La brújula y el cuaderno los llevan los niños.')
  + h2('Monitores')
  + tabla(['Monitor', 'Dónde', 'Tarea'], [['M1', 'Open Lab', 'Briefing, consola y cierre'], ['M2 y M3', 'Ruta', 'Repartidos entre las balizas'], ['M4 (recomendable)', 'Open Lab', 'Estaciones OMEGA']])
- + P('Mínimo 3 monitores. Cada uno lleva impresa la <a href="soluciones.html">chuleta</a>.')
+ + P('Mínimo 3 monitores. Cada uno lleva impresa la chuleta del monitor (soluciones, rutas y averías). La chuleta y la guía completa no se publican en la web: pídelas al Club Robótica Granada.')
  + h2('Lista de comprobación')
  + h3('El día anterior')
  + ul(['Programas cargados y micro:bit etiquetadas (MB-01 a MB-16).', 'Baterías cargadas y pilas de repuesto.', 'Calibración de radio en el museo.',
-       'Puntos acordados con el personal.', 'Cuadernos impresos a doble cara y grapados; mapas marcados.', 'Chuleta impresa para cada monitor.', 'Consola probada.'])
+       'Puntos acordados con el personal.', 'Cuadernos impresos a doble cara y grapados; mapas marcados.', 'Chuleta impresa para cada monitor.', 'Consola probada; en la pantalla Presentar pulsad «Sin conexión» para guardar la web y los vídeos.'])
  + h3('30 minutos antes')
  + ul(['Balizas colocadas: pulsad cada una y comprobad la pantalla.', '6 brújulas encendidas (EQ1…EQ6).', 'OMEGA sin cables.', 'Consola en «Nueva misión».', 'Kits, sellos e insignias.'])
  + h2('Plan B')
@@ -374,53 +374,66 @@ pagina('sesion.html',
      ['Llueve', 'ZETA es la única baliza exterior: el monitor da el fragmento en la puerta']])
 )
 
-# =================================================================== 10 · SOLUCIONES
-sol = solucion()
-sol_rows = [[str(p), n, BALIZAS[[k for k in BALIZAS if BALIZAS[k]['nombre'] == n][0]]['lugar_corto'] if n != 'OMEGA' else 'Open Lab', '<code>eei.%s(%s);</code>' % (o, num)] for p, n, o, num in sol]
-codigo_final = '\n'.join('eei.%s(%s);' % (o, num) for p, n, o, num in sol)
-pagina('soluciones.html',
- '<div class="sello">%s<div><b>Solo para monitores.</b> Esta página tiene las soluciones del taller. No la enseñéis a los equipos. '
- 'Para verla, pulsad sobre cada bloque difuminado.</div></div>' % icon('candado', 34)
- + h2('El programa correcto')
- + P('Orden del manual de vuelo, con la baliza de la que sale cada fragmento:')
- + '<div class="oculto">' + tabla(['Paso', 'Baliza', 'Lugar', 'Comando'], sol_rows) + code(codigo_final) + '</div>'
- + h3('Por qué este orden (manual de vuelo del cuaderno)')
- + '<div class="oculto"><ol class="pasos">' + ''.join('<li>%s <b>→ %s</b></li>' % (e(MANUAL[i]), sol[i][2]) for i in range(7)) + '</ol></div>'
- + h2('Fragmento de cada baliza')
- + '<div class="oculto">' + tabla(['Baliza', 'N.º', 'Lugar', 'Pantalla'], [[BALIZAS[k]['nombre'], BALIZAS[k]['mb'], BALIZAS[k]['lugar_corto'],
-                                    lcd('ORDEN: ' + BALIZAS[k]['orden'], 'NUMERO: ' + BALIZAS[k]['numero'])] for k in CIRCUITO]
-                                  + [['OMEGA', 'MB-07/08', 'Open Lab', lcd('ORDEN: ANTENA', 'NUMERO: 5')]]) + '</div>'
- + h2('Solución de OMEGA')
- + '<div class="oculto">' + figsvg(svg.bornas(True), 'Los 4 cables correctos.')
- + tabla(['Arriba', 'Pin', '→ Abajo', 'Pin', 'Por qué'], [
-     ['rojo', 'P2', 'amarillo', 'P13', 'Pista 2: el Sol es amarillo'],
-     ['azul', 'P9', 'rojo', 'P16', 'Pista 3: Marte es rojo'],
-     ['verde', 'P1', 'azul', 'P14', 'Pista 1: quedan azul y verde abajo; verde no puede ir con verde'],
-     ['amarillo', 'P8', 'verde', 'P15', 'La que queda']]) + '</div>'
- + h2('Rutas')
- + tabla(['Equipo', 'Brújula', 'Recorrido'], filas_rutas)
- + caja('monitor', P('Todo esto está también en la <a href="%s01_Documentos/codigo-orbita-chuleta-del-monitor.pdf" target="_blank" rel="noopener">chuleta del monitor (PDF, 2 páginas)</a>, '
-                     'para llevarla impresa.' % DL))
+
+# =================================================================== 10 · MATERIAL Y COMPRA
+pagina('material.html',
+ '<p class="intro">Todo lo necesario para montar el taller completo para 6 equipos. Las cantidades incluyen la brújula de repuesto.</p>'
+ + caja('idea', P('Si vais a tener menos equipos, podéis hacer menos brújulas (una por equipo + 1 de repuesto). Las 6 balizas y las 2 estaciones OMEGA se necesitan siempre.'))
+ + h2('Electrónica')
+ + tabla(['Material', 'Cantidad', 'Para qué'], [
+     ['micro:bit V2', '<b>16</b>', '6 balizas, 2 OMEGA, 6 brújulas, 1 de repuesto y 1 base USB (opcional)'],
+     ['Shield Keyestudio Sensor Shield V2 para micro:bit', '<b>8</b>', '6 balizas + 2 OMEGA'],
+     ['Pantalla LCD 1602 con módulo I2C (HW-61)', '<b>8</b>', '6 balizas + 2 OMEGA'],
+     ['Pulsador arcade (24 o 30 mm)', '<b>6</b>', 'Uno por baliza. El anillo impreso se ajusta a la medida en el .scad'],
+     ['Bornas para clavija banana (agujero de 7,5 mm en la tapa)', '<b>16</b>', '8 por OMEGA: 2 verdes, 2 rojas, 2 amarillas y 2 azules por estación'],
+     ['Cables con clavija banana en los dos extremos', '<b>8</b>', '4 por estación OMEGA'],
+     ['Cables Dupont hembra (y terminales para soldar a las bornas)', '<b>16</b>', 'Uno por borna, hasta la patita S de su pin'],
+     ['Cables Dupont para la LCD (4 hilos)', '<b>8</b> juegos', 'Pantalla al conector IIC del shield'],
+     ['Batería USB con modo de baja corriente', '<b>8</b>', '6 balizas + 2 OMEGA (OMEGA también puede ir por el jack del shield)'],
+     ['Portapilas 2 × AAA para micro:bit', '<b>7</b>', '6 brújulas + 1 de repuesto'],
+     ['Pilas AAA', '<b>14</b> + repuesto', '2 por brújula'],
+     ['Cable USB para micro:bit', '1–2', 'Cargar programas y conectar la base'],
+ ])
+ + h2('Cajas y tornillería')
+ + tabla(['Material', 'Cantidad', 'Para qué'], [
+     ['Caja IKEA GLIS', '<b>6</b>', 'Una por baliza (se corta la tapa para la pantalla y el pulsador)'],
+     ['Caja estanca de 140 × 105 mm', '<b>2</b>', 'Estaciones OMEGA'],
+     ['Tornillos M3 × 10 mm (rosca chapa o autorroscantes)', '<b>28</b>', '4 por brújula × 7'],
+     ['Tornillos M3 de cabeza redonda con tuerca', '<b>32</b>', '4 por pantalla LCD × 8'],
+ ])
+ + h2('Impresión 3D')
+ + tabla(['Pieza', 'Cantidad', 'Archivo'], [
+     ['Bandeja de baliza (marco LCD, marco de ranura, anillo y placa)', '<b>6</b>', 'una por baliza: bandeja_baliza_alfa … zeta.stl'],
+     ['Brújula: cuerpo + tapa', '<b>7</b>', 'satelite_cuerpo.stl y satelite_tapa.stl'],
+     ['Pieza de prueba del satélite', '1', 'satelite_prueba.stl (antes de imprimir los 7)'],
+     ['Tapa de 8 bornas + marco de la LCD', '<b>2</b> juegos', 'omega_tapa_bornas.stl y omega_tapa_lcd.stl'],
+     ['Insignias de la misión (opcional)', 'una por participante', 'insignia.scad'],
+ ])
+ + P('Detalles y descargas en <a href="impresion-3d.html">Impresión 3D</a>.')
+ + h2('Papelería y sala')
+ + tabla(['Material', 'Cantidad', 'Notas'], [
+     ['Cuaderno de misión (4 páginas A4 a doble cara, grapadas)', '<b>1 por equipo</b>', 'Cada número de equipo tiene su propio cuaderno, con su ruta'],
+     ['Mapa oficial del Parque con los 6 lugares marcados', '1 por equipo', 'Sin numerar: el orden lo da el cuaderno'],
+     ['Bolígrafos', '1 por equipo', ''],
+     ['Sellos para las balizas', '1 por monitor de ruta', 'Opcional'],
+     ['Chuleta del monitor', '1 por monitor', 'No está en la web: pídela al Club Robótica Granada'],
+     ['Cinta de carrocero y rotulador', '1', 'Etiquetar las micro:bit MB-01 … MB-16'],
+     ['Ordenador con Chrome o Edge', '1–2', 'Consola de Control de Misión y pantalla Presentar'],
+     ['Proyector o pantalla grande con altavoces', '1', 'Vídeos y pantalla Presentar'],
+ ])
 )
 
 # =================================================================== 11 · DESCARGAS
 pagina('descargas.html',
- '<p class="intro">Todo el material del taller. El paquete completo trae la misma estructura de carpetas que se describe aquí.</p>'
- + '<p><a class="btn" href="%sCodigo-Orbita.zip" download>%s Descargar todo (.zip)</a></p>' % (DL, icon('descarga', 16))
- + h2('Documentos para imprimir')
- + '<div class="docprev">' + ''.join('<a href="%s01_Documentos/%s" target="_blank" rel="noopener"><img src="img/docs/%s" alt="%s" loading="lazy"></a>' % (DL, f, i, a) for f, i, a in [
-     ('codigo-orbita-cuadernos-de-mision.pdf', 'cuadernos-de-mision-p1.jpg', 'Cuaderno de misión'),
-     ('codigo-orbita-chuleta-del-monitor.pdf', 'chuleta-del-monitor-p1.jpg', 'Chuleta del monitor'),
-     ('codigo-orbita-guia-responsables.pdf', 'guia-responsables-p1.jpg', 'Guía para responsables')]) + '</div>'
- + '<div class="descargas">'
- + dl(DL + '01_Documentos/codigo-orbita-cuadernos-de-mision.pdf', 'Cuadernos de misión', '4 páginas por equipo (1 a 6), A4 doble cara')
- + dl(DL + '01_Documentos/codigo-orbita-chuleta-del-monitor.pdf', 'Chuleta del monitor', 'Soluciones, rutas y averías')
- + dl(DL + '01_Documentos/codigo-orbita-guia-responsables.pdf', 'Guía para responsables', 'El taller completo')
- + dl(DL + '01_Documentos/codigo-orbita-guia-responsables.md', 'Guía (editable)', 'Markdown') + '</div>'
+ '<p class="intro">Todo el material público del taller. La chuleta del monitor y la guía completa llevan las soluciones, así que no se publican aquí: pídelas al Club Robótica Granada.</p>'
+ + '<p><a class="btn" href="%sCodigo-Orbita-publico.zip" download>%s Descargar todo (.zip)</a></p>' % (DL, icon('descarga', 16))
+ + h2('Cuadernos de misión')
+ + '<div class="docprev">' + ''.join('<a href="%s01_Documentos/codigo-orbita-cuadernos-de-mision.pdf" target="_blank" rel="noopener"><img src="img/docs/cuadernos-de-mision-p%d.jpg" alt="Cuaderno de misión, página %d" loading="lazy"></a>' % (DL, i, i) for i in range(1, 5)) + '</div>'
+ + '<div class="descargas">' + dl(DL + '01_Documentos/codigo-orbita-cuadernos-de-mision.pdf', 'Cuadernos de misión', '4 páginas por equipo (1 a 6), A4 doble cara') + '</div>'
  + h2('Infografías')
  + '<div class="galeria">' + fig('img/docs/codigo-orbita-infografia.jpg', 'Infografía del taller', 'Infografía de presentación.') + fig('img/docs/codigo-orbita-ficha-tecnica.jpg', 'Ficha técnica', 'Ficha técnica: conexiones, pines, radio, numeración y rutas.') + '</div>'
  + h2('Vídeos')
- + '<div class="descargas">' + dl(DL + '06_Videos/codigo-orbita-transmision.mp4', 'Vídeo de inicio: la transmisión', '1 min · 1280×720') + dl(DL + '06_Videos/codigo-orbita-mision-cumplida.mp4', 'Vídeo de cierre: misión cumplida', '48 s · 1280×720') + '</div>'
+ + '<div class="descargas">' + dl(DL + '06_Videos/codigo-orbita-transmision.mp4', 'Vídeo de inicio: la transmisión', '1 min · 1280×720') + dl(DL + '06_Videos/codigo-orbita-mision-cumplida.mp4', 'Vídeo de cierre: misión cumplida', '47 s · 1280×720') + '</div>'
  + h2('Consola')
  + '<div class="descargas">' + dl(DL + '03_Simulador/codigo-orbita-simulador.html', 'Consola de Control de Misión', 'Funciona sin Internet · Chrome o Edge') + '</div>'
  + h2('Programas micro:bit')
@@ -428,7 +441,8 @@ pagina('descargas.html',
  + dl(DL + '04_Programas_microbit/omega.hex', 'Estación OMEGA', 'MB-07 y MB-08')
  + ''.join(dl('%s04_Programas_microbit/brujula-equipo%d.hex' % (DL, q), 'Brújula equipo %d' % q, mb_brujula(q)) for q in range(1, 7))
  + dl(DL + '04_Programas_microbit/base.hex', 'Base USB', 'MB-16 (opcional)')
- + ''.join(dl('%s04_Programas_microbit/codigo_fuente/%s' % (DL, f), 'Código fuente: ' + f, 'MakeCode JavaScript') for f in ('baliza.ts', 'brujula.ts', 'omega.ts', 'base.ts')) + '</div>'
+ + ''.join(dl('%s04_Programas_microbit/codigo_fuente/%s' % (DL, f), 'Código fuente: ' + f, 'MakeCode JavaScript') for f in ('brujula.ts', 'base.ts')) + '</div>'
+ + P('El código de las balizas y de OMEGA contiene las soluciones: se entrega junto con la chuleta.')
  + h2('Impresión 3D')
  + P('Los archivos STL y OpenSCAD están en <a href="impresion-3d.html">Impresión 3D</a>, junto a cada pieza.')
 )
@@ -436,7 +450,7 @@ pagina('descargas.html',
 # ------------------------------------------------------------------ portada
 def portada():
     cards = ''.join('<a class="card%s" href="%s"><span class="card-ico">%s</span><span class="card-tag">%s</span><span class="card-t">%s</span><span class="card-d">%s</span></a>' % (
-        ' secreto' if f == 'soluciones.html' else '', f, icon(ic, 24), n, e(t), e(d)) for f, n, t, ic, d in SECCIONES)
+        '', f, icon(ic, 24), n, e(t), e(d)) for f, n, t, ic, d in SECCIONES)
     return ('<section class="hero"><div><p class="kicker">%s · ESERO Spain · ESA</p><h1>Código <em>Órbita</em></h1>'
             '<p class="tagline">&gt; eei.estado = "FUERA DE ÓRBITA"</p>'
             '<p class="lead">Una tormenta solar acaba de alcanzar la <b>Estación Espacial Internacional</b>. Su programa de órbita se ha borrado y, '
@@ -453,12 +467,19 @@ def portada():
             '<section class="panel home-sec"><h2>Cómo usar esta web</h2><div class="tres">'
             '<div>%s<h3>Para entender el taller</h3><p>Empieza por «La misión» y «Cómo funciona»: en diez minutos tienes la visión completa.</p></div>'
             '<div>%s<h3>Para montarlo</h3><p>Balizas, brújula, OMEGA, programas e impresión 3D explican cada pieza con sus conexiones y archivos.</p></div>'
-            '<div>%s<h3>Para el día del taller</h3><p>«Organizar la sesión» y la chuleta de soluciones son lo que el equipo de monitores lleva encima.</p></div></div></section>'
+            '<div>%s<h3>Para el día del taller</h3><p>«Organizar la sesión» y la pantalla «Presentar» son lo que necesitáis en el Open Lab.</p></div></div></section>'
             ) % (CLUB, icon('cohete', 16), SIM, icon('externo', 16), DURACION.replace(' min', ''), MAX_EQUIPOS, svg.ventana(), cards,
                  icon('historia', 26), icon('cubo', 26), icon('equipo', 26))
 
 
 # ------------------------------------------------------------------ PRESENTAR (modo Live para proyectar, sin soluciones)
+PWA_HEAD = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1a3a"><link rel="apple-touch-icon" href="img/icono/icono-192.png">'
+            '<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>')
+OFFLINE_JS = (';const VIDS=[...document.querySelectorAll("video source")].map(x=>x.getAttribute("src"));'
+  'async function usarCache(){if(!("caches" in window))return;const c=await caches.open("co-videos");for(const v of document.querySelectorAll("video")){const src=v.querySelector("source").getAttribute("src");const r=await c.match(src);if(r){v.src=URL.createObjectURL(await r.blob());v.load()}}}'
+  'document.getElementById("offl").onclick=async ev=>{const b=ev.target;try{b.textContent="Guardando…";const c=await caches.open("co-videos");for(const u of VIDS){if(!(await c.match(u)))await c.add(u)}'
+  'const reg=await navigator.serviceWorker.ready;if(reg.active)reg.active.postMessage("precache");await usarCache();b.textContent="✔ Listo sin conexión"}catch(e){b.textContent="⚠ No se pudo guardar"}};usarCache();')
+
 def presentar():
     rutas=''.join('<tr><td>Equipo %d</td><td>%s</td></tr>' % (q, ' → '.join(BALIZAS[k]['nombre'] for k in ruta(q))) for q in range(1, MAX_EQUIPOS + 1))
     pistas=''.join('<li>%s</li>' % e(x) for x in PISTAS_OMEGA)
@@ -471,6 +492,7 @@ def presentar():
      ('Recorrido', '<p class="kk">El circuito</p><h2>Cada equipo empieza en una baliza distinta</h2><div class="cols"><div class="art">%s</div><table>%s</table></div>' % (svg.circuito(), rutas)),
      ('Puestos', '<p class="kk">A bordo</p><h2>Puestos de la tripulación</h2><div class="tres3"><div><b>Radar</b>lleva la brújula y guía</div><div><b>Comandante</b>apunta los fragmentos</div><div><b>Ingeniería</b>conecta los cables de OMEGA</div><div><b>Comunicaciones</b>escribe el programa</div></div><p class="big">Os turnáis en cada baliza. El adulto acompaña y cuida el ritmo.</p>'),
      ('Normas', '<p class="kk">Normas de vuelo</p><h2>Antes de salir</h2><ul class="big"><li>Caminad sin correr y siempre con vuestro adulto.</li><li>De las balizas solo se toca el botón grande.</li><li>Hablad bajito: el museo es de todos.</li><li>Seguid el orden de vuestro cuaderno.</li><li>Tenéis unos 22 minutos para las 6 balizas. ¡Suerte!</li></ul>'),
+     ('Cronómetro', '<p class="kk">Búsqueda en marcha</p><h2>Tiempo para volver al Open Lab</h2><div class="crono"><div id="reloj">22:00</div><div class="cbtn"><button id="cMenos">− 1 min</button><button id="cStart">▶ Iniciar</button><button id="cReset">↺ Reiniciar</button><button id="cMas">+ 1 min</button></div><p class="big" id="cMsg">Pulsad «Iniciar» cuando salgan los equipos (tecla S).</p></div>'),
      ('OMEGA', '<p class="kk">De vuelta al Open Lab</p><h2>Estación OMEGA: reparad la antena</h2><div class="cols"><div class="art">%s</div><div><p class="big">Unid cada borna de <b>arriba</b> con una de <b>abajo</b> usando los 4 cables.</p><ol class="big">%s</ol></div></div>' % (svg.bornas(False), pistas)),
      ('Consola', '<p class="kk">Control de Misión</p><h2>Escribid el programa y transmitidlo</h2><ul class="big"><li>Escribid vuestro nombre y número de equipo.</li><li>Poned las 7 órdenes en el orden del <b>manual de vuelo</b> (página 4 del cuaderno).</li><li>Pulsad <b>Compilar y transmitir</b>. Si algo falla, la consola os dice qué línea revisar.</li></ul><p><a class="btn" href="%s" target="_blank" rel="noopener">Abrir la consola</a></p>' % SIM),
      ('Cierre', '<p class="kk">✔ Enlace restablecido</p><h2>Mensaje de la tripulación</h2>' + vid('codigo-orbita-mision-cumplida.mp4','poster-mision-cumplida.jpg')),
@@ -479,7 +501,7 @@ def presentar():
     secs=''.join('<section class="sl" data-t="%s">%s</section>' % (e(t), c) for t, c in S)
     dots=''.join('<button title="%s"></button>' % e(t) for t, c in S)
     return ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presentar · Código Órbita</title>'
-     '<link rel="stylesheet" href="estilo.css"><style>'
+     '<link rel="stylesheet" href="estilo.css">'+PWA_HEAD+'<style>'
      'body{overflow:hidden}.sl{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:4vh 7vw 12vh;color:#fff}.sl.on{display:flex;animation:ap .5s ease}'
      '@keyframes ap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'
      '.sl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,25,.72),rgba(3,8,25,.55) 60%,rgba(3,8,25,.75));z-index:-1}'
@@ -494,30 +516,38 @@ def presentar():
      '.tres3 b{display:block;font:800 clamp(1.6rem,3.4vw,3rem)/1.1 system-ui,sans-serif;color:#fff;margin-bottom:6px}'
      '.sl table{font-size:clamp(1rem,1.6vw,1.4rem);background:rgba(10,26,58,.75);border-radius:14px;overflow:hidden}.sl td:first-child{white-space:nowrap;color:#7cc4ff;font-weight:700}.sl td{color:#e3eeff;border-top:1px solid rgba(150,200,255,.2);background:none!important;padding:10px 16px}'
      '.sl video{width:min(100%,150vh);max-height:68vh;border-radius:14px;border:1px solid rgba(150,200,255,.4);background:#000;align-self:center}'
-     '.fin{text-align:center}.fin .big{margin:0 auto 3vh}'
+     '.crono{text-align:center}#reloj{font:800 clamp(6rem,22vw,18rem)/1 ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 40px rgba(90,169,255,.5);letter-spacing:.02em}#reloj.amb{color:#ffd27a}#reloj.roj{color:#ff6b6b;animation:lat 1s infinite}@keyframes lat{50%{opacity:.55}}.cbtn{display:flex;gap:12px;justify-content:center;margin:2vh 0}.cbtn button{background:rgba(90,169,255,.18);border:1px solid rgba(150,200,255,.45);color:#fff;border-radius:12px;padding:12px 20px;font:700 18px ui-monospace,monospace;cursor:pointer}#cStart{background:linear-gradient(180deg,#3f8cf0,#1f63c6)}.fin{text-align:center}.fin .big{margin:0 auto 3vh}'
      '.barra{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:12px 22px;background:rgba(3,8,25,.78);border-top:1px solid rgba(150,200,255,.2);z-index:5;color:#cfe2ff;font:600 14px ui-monospace,monospace}'
      '.barra button{background:rgba(90,169,255,.18);border:1px solid rgba(150,200,255,.4);color:#fff;border-radius:8px;padding:8px 14px;font:700 14px ui-monospace,monospace;cursor:pointer}'
      '.dots{display:flex;gap:6px;margin:0 auto}.dots button{width:12px;height:12px;padding:0;border-radius:50%;background:rgba(255,255,255,.25)}.dots button.on{background:#5aa9ff}'
      '.barra a{color:#9fc4f2}@media (max-width:800px){.cols{grid-template-columns:1fr}}'
      '</style></head><body><div class="cielo"></div>__SECS__'
-     '<nav class="barra"><a href="index.html">✕ Salir</a><button id="prev">◀</button><span id="tit"></span><div class="dots">__DOTS__</div><button id="next">▶</button><button id="fs">⛶ Pantalla completa</button></nav>'
+     '<nav class="barra"><a href="index.html">✕ Salir</a><button id="offl" title="Guardar la web y los vídeos para usarlos sin Internet">⬇ Sin conexión</button><button id="prev">◀</button><span id="tit"></span><div class="dots">__DOTS__</div><button id="next">▶</button><button id="fs">⛶ Pantalla completa</button></nav>'
      '<script>const sl=[...document.querySelectorAll(".sl")],dt=[...document.querySelectorAll(".dots button")];let i=0;'
      'function go(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,k)=>{s.classList.toggle("on",k===i);if(k!==i)s.querySelectorAll("video").forEach(v=>v.pause())});'
      'dt.forEach((d,k)=>d.classList.toggle("on",k===i));document.getElementById("tit").textContent=(i+1)+"/"+sl.length+" · "+sl[i].dataset.t;history.replaceState(null,"","#"+(i+1))}'
      'document.getElementById("prev").onclick=()=>go(i-1);document.getElementById("next").onclick=()=>go(i+1);dt.forEach((d,k)=>d.onclick=()=>go(k));'
      'document.getElementById("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};'
      'addEventListener("keydown",ev=>{if(ev.target.tagName==="VIDEO")return;if(["ArrowRight","PageDown"," "].includes(ev.key)){ev.preventDefault();go(i+1)}if(["ArrowLeft","PageUp"].includes(ev.key))go(i-1);if(ev.key==="f")document.getElementById("fs").click()});'
-     'go((parseInt(location.hash.slice(1))||1)-1);</script></body></html>') .replace('__SECS__', secs).replace('__DOTS__', dots)
+     'let cT=1320,cRun=false,cLast=0,cAud=null;const R=document.getElementById("reloj"),M=document.getElementById("cMsg"),B=document.getElementById("cStart");'
+     'function cDraw(){const m=Math.floor(Math.max(0,cT)/60),x=Math.floor(Math.max(0,cT)%60);R.textContent=String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");R.className=cT<=60?"roj":(cT<=180?"amb":"")}'
+     'function bip(){try{cAud=cAud||new AudioContext();[0,.35,.7].forEach(d=>{const o=cAud.createOscillator(),g=cAud.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(cAud.destination);o.start(cAud.currentTime+d);o.stop(cAud.currentTime+d+.2)})}catch(e){}}'
+     'function cTick(now){if(!cRun)return;const dt=(now-cLast)/1000;cLast=now;const prev=cT;cT-=dt;if(prev>0&&cT<=0){cRun=false;B.textContent="▶ Iniciar";M.textContent="¡Tiempo! Todos los equipos al Open Lab.";bip()}cDraw();if(cRun)requestAnimationFrame(cTick)}'
+     'function cToggle(){cRun=!cRun;B.textContent=cRun?"⏸ Pausa":"▶ Iniciar";if(cRun){M.textContent="Los equipos buscan las balizas. Volved al Open Lab cuando llegue a cero.";cLast=performance.now();requestAnimationFrame(cTick)}}'
+     'B.onclick=cToggle;document.getElementById("cReset").onclick=()=>{cRun=false;cT=1320;B.textContent="▶ Iniciar";cDraw()};document.getElementById("cMas").onclick=()=>{cT+=60;cDraw()};document.getElementById("cMenos").onclick=()=>{cT=Math.max(0,cT-60);cDraw()};cDraw();'
+     'addEventListener("keydown",ev=>{if(ev.key==="s"&&sl[i].dataset.t==="Cronómetro")cToggle()});'
+     'go((parseInt(location.hash.slice(1))||1)-1);'+OFFLINE_JS+'</script></body></html>') .replace('__SECS__', secs).replace('__DOTS__', dots)
 
 # ------------------------------------------------------------------ plantilla
-def plantilla(titulo, cuerpo, actual=None, desc=''):
-    nav = ''.join('<a href="%s"%s>%s</a>' % (f, ' class="on"' if f == actual else '', e(t if len(t) < 16 else t.split()[0])) for f, n, t, ic, d in SECCIONES)
+def plantilla(titulo, cuerpo, actual=None, desc='', secs=None, idioma=None):
+    SECCIONES = secs or globals()['SECCIONES']
+    nav = ''.join('<a href="%s"%s>%s</a>' % (f, ' class="on"' if f == actual else '', e(t if len(t) < 16 else {'Mission Control console': 'Console', 'Materials & shopping': 'Materials', 'Running the session': 'Session'}.get(t, t.split()[0]))) for f, n, t, ic, d in SECCIONES)
     nav += '<a href="presentar.html" style="background:linear-gradient(180deg,#3f8cf0,#1f63c6);color:#fff">▶ Presentar</a>'
+    if idioma: nav += '<a href="%s" title="%s" style="border:1px solid rgba(150,200,255,.45)">%s</a>' % idioma
     if actual:
         side = '<p class="side-t">Misión</p><a href="index.html"><span class="n">⌂</span>Inicio</a>'
         for f, n, t, ic, d in SECCIONES:
-            if f == 'soluciones.html': side += '<div class="sep"></div>'
-            side += '<a href="%s" class="%s%s"><span class="n">%s</span>%s</a>' % (f, 'on' if f == actual else '', ' secreto' if f == 'soluciones.html' else '', n, e(t))
+            side += '<a href="%s" class="%s%s"><span class="n">%s</span>%s</a>' % (f, 'on' if f == actual else '', '', n, e(t))
         side += '<div class="sep"></div><a href="presentar.html"><span class="n">▶</span>Presentar (Live)</a>'
         heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
         if heads:
@@ -535,7 +565,7 @@ def plantilla(titulo, cuerpo, actual=None, desc=''):
     return ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="%s"><meta name="author" content="%s">'
             '<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns=%%22http://www.w3.org/2000/svg%%22 viewBox=%%220 0 100 100%%22%%3E%%3Ccircle cx=%%2250%%22 cy=%%2250%%22 r=%%2240%%22 fill=%%22%%231f63c6%%22/%%3E%%3Cellipse cx=%%2250%%22 cy=%%2250%%22 rx=%%2248%%22 ry=%%2214%%22 fill=%%22none%%22 stroke=%%22%%23bfe3ff%%22 stroke-width=%%226%%22 transform=%%22rotate(-25 50 50)%%22/%%3E%%3C/svg%%3E">'
-            '<link rel="stylesheet" href="estilo.css"></head><body><div class="cielo"></div>%s'
+            '<link rel="stylesheet" href="estilo.css">'+PWA_HEAD+'</head><body><div class="cielo"></div>%s'
             '<header class="top"><a class="brand" href="index.html">%s CÓDIGO <em>ÓRBITA</em></a><button class="menu-btn" type="button" aria-label="Menú">☰</button>'
             '<nav class="topnav">%s</nav></header>%s'
             '<footer><div class="fin"><span>Taller creado por el <b><a href="%s">%s</a></b> para ESERO Spain (ESA) y el Parque de las Ciencias de Granada (Open Lab).</span>'
@@ -547,6 +577,71 @@ def plantilla(titulo, cuerpo, actual=None, desc=''):
         e(titulo), e(desc), CLUB, svg.eei('eei-lado', 'l'), icon('globo', 22), nav, main, CLUB_URL, CLUB, CLUB, REPO)
 
 # ------------------------------------------------------------------ construir
+def escribir_pwa():
+    import json
+    man = {'name': 'Código Órbita · Club Robótica Granada', 'short_name': 'Código Órbita', 'start_url': './presentar.html', 'scope': './',
+           'display': 'standalone', 'background_color': '#03060f', 'theme_color': '#0b1a3a', 'lang': 'es',
+           'icons': [{'src': 'img/icono/icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'img/icono/icono-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+    open(os.path.join(SALIDA, 'manifest.webmanifest'), 'w', encoding='utf-8').write(json.dumps(man, ensure_ascii=False))
+    pre = []
+    for raiz, dirs, fs in os.walk(SALIDA):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(raiz, fn), SALIDA).replace(os.sep, '/')
+            if rel.startswith('descargas/') or rel.startswith('en/descargas/') or rel in ('sw.js', '.nojekyll'): continue
+            if rel.endswith(('.html', '.css', '.js', '.jpg', '.png', '.webmanifest', '.svg')): pre.append('./' + rel)
+    pre += ['./descargas/03_Simulador/codigo-orbita-simulador.html', './', './simulador/', './en/']
+    import hashlib
+    ver = hashlib.md5(''.join(sorted(pre)).encode() + str(sum(os.path.getsize(os.path.join(SALIDA, x[2:])) for x in pre if os.path.exists(os.path.join(SALIDA, x[2:])))).encode()).hexdigest()[:10]
+    sw = ('const V="co-%s";const PRE=%s;'
+          'self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)).catch(()=>{}))});'
+          'self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("co-")&&k!==V&&k!=="co-videos").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});'
+          'self.addEventListener("message",e=>{if(e.data==="precache")caches.open(V).then(c=>c.addAll(PRE)).catch(()=>{})});'
+          'self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||r.headers.has("range")||new URL(r.url).origin!==location.origin)return;'
+          'e.respondWith(fetch(r).then(res=>{if(res.ok&&!r.url.endsWith(".mp4")&&!r.url.endsWith(".zip")){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.url.endsWith("/")?caches.match(r.url+"index.html"):null)).then(m=>m||(r.mode==="navigate"?caches.match("./index.html"):Response.error()))))});') % (ver, json.dumps(pre))
+    open(os.path.join(SALIDA, 'sw.js'), 'w', encoding='utf-8').write(sw)
+
+LEEME = '''CÓDIGO ÓRBITA · Taller del Club Robótica Granada para ESERO Spain (ESA)
+Parque de las Ciencias de Granada · Open Lab
+
+Web completa con todas las explicaciones: https://pablomoraga.github.io/codigo-orbita/
+
+01_Documentos         Cuadernos de misión (uno por equipo, 1 a 6)
+02_Infografias        Infografía y ficha técnica
+03_Simulador          Consola de Control de Misión (funciona sin Internet; Chrome o Edge)
+04_Programas_microbit Archivos .hex de las 16 micro:bit y código de brújula y base
+05_Impresion3D        STL y OpenSCAD: balizas, brújula de satélite, tapas OMEGA, insignia
+
+Los vídeos de inicio y cierre se descargan aparte desde la web (Descargas).
+La chuleta del monitor y la guía completa llevan las soluciones y no se publican:
+pídelas al Club Robótica Granada.
+
+Licencia: CC BY-NC 4.0 · © Pablo Moraga · Club Robótica Granada
+'''
+
+def a_ingles(html):
+    import contenido_en as CE
+    for a, b in CE.UI_MAP: html = html.replace(a, b)
+    html = re.sub(r'((?:href|src|poster)=")(img/|descargas/|simulador/|estilo\.css|app\.js|manifest\.webmanifest)', r'\1../\2', html)
+    return html.replace('register("sw.js")', 'register("../sw.js")')
+
+def construir_en(w):
+    import contenido_en as CE
+    svg.LANG = 'en'
+    os.makedirs(os.path.join(SALIDA, 'en'), exist_ok=True)
+    G = globals()
+    C = CE.crear(G)
+    w('en/index.html', a_ingles(plantilla('Code Orbit · Club Robótica Granada', CE.portada_en(G), None,
+        'Club Robótica Granada workshop: radio beacons, micro:bit compasses and programming to rescue the ISS.', secs=CE.SECCIONES_EN, idioma=('../index.html', 'Versión en español', 'ES'))))
+    for f, n, t, ic, d in CE.SECCIONES_EN:
+        w('en/' + f, a_ingles(plantilla('%s · Code Orbit' % t, C[f], f, d, secs=CE.SECCIONES_EN, idioma=('../' + f, 'Versión en español', 'ES'))))
+    pres = presentar()
+    pres = pres.replace('06_Videos/codigo-orbita-transmision.mp4', '06_Videos/en/code-orbit-transmission.mp4').replace('06_Videos/codigo-orbita-mision-cumplida.mp4', '06_Videos/en/code-orbit-mission-accomplished.mp4')
+    pres = pres.replace('img/videos/poster-transmision.jpg', 'img/videos/en/poster-transmission.jpg').replace('img/videos/poster-mision-cumplida.jpg', 'img/videos/en/poster-mission-accomplished.jpg')
+    for es, en in zip(PISTAS_OMEGA, CE.PISTAS_EN): pres = pres.replace('<li>%s</li>' % e(es), '<li>%s</li>' % e(en))
+    for a, b in CE.PRES_MAP: pres = pres.replace(a, b)
+    w('en/presentar.html', a_ingles(pres))
+    svg.LANG = 'es'
+
 def construir():
     if os.path.exists(SALIDA): shutil.rmtree(SALIDA)
     os.makedirs(SALIDA)
@@ -557,12 +652,23 @@ def construir():
     shutil.copy(os.path.join(est, 'descargas', '03_Simulador', 'codigo-orbita-simulador.html'), os.path.join(SALIDA, 'simulador', 'index.html'))
     for f in ('estilo.css', 'app.js'): shutil.copy(os.path.join(AQUI, f), SALIDA)
     open(os.path.join(SALIDA, '.nojekyll'), 'w').close()
+    import zipfile
+    base = os.path.join(SALIDA, 'descargas')
+    with zipfile.ZipFile(os.path.join(base, 'Codigo-Orbita-publico.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('Codigo-Orbita/00_LEEME.txt', LEEME)
+        for raiz, dirs, fs in os.walk(base):
+            for fn in sorted(fs):
+                full = os.path.join(raiz, fn); rel = os.path.relpath(full, base)
+                if rel.startswith('06_Videos') or fn.endswith('.zip') or fn == '00_LEEME.txt': continue
+                z.write(full, 'Codigo-Orbita/' + rel)
     def w(name, s): open(os.path.join(SALIDA, name), 'w', encoding='utf-8').write(s)
     w('index.html', plantilla('Código Órbita · Club Robótica Granada', portada(), None,
-                              'Taller del Club Robótica Granada: radiobalizas, brújulas micro:bit y programación para rescatar la EEI.'))
+                              'Taller del Club Robótica Granada: radiobalizas, brújulas micro:bit y programación para rescatar la EEI.', idioma=('en/index.html', 'English version', 'EN')))
     w('presentar.html', presentar())
     for f, n, t, ic, d in SECCIONES:
-        w(f, plantilla('%s · Código Órbita' % t, CONTENIDO[f], f, d))
+        w(f, plantilla('%s · Código Órbita' % t, CONTENIDO[f], f, d, idioma=('en/' + f, 'English version', 'EN')))
+    construir_en(w)
+    escribir_pwa()
     print('Web generada en', os.path.normpath(SALIDA), '·', len(SECCIONES) + 1, 'páginas')
 
 if __name__ == '__main__':

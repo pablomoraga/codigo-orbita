@@ -21,8 +21,11 @@ Equipos de familias (niños de 7 a 13 años con un adulto) recorren el Parque co
 | 07 | Programas micro:bit (`.hex` y código fuente) y radio |
 | 08 | Impresión 3D (STL y OpenSCAD) |
 | 09 | Organizar la sesión: material, puestos, monitores y plan B |
-| 10 | Soluciones para monitores |
-| 11 | Descargas (también el paquete completo en `.zip`) |
+| 10 | Material y compra |
+| 11 | Descargas (también el paquete público en `.zip`) |
+| ▶ | Presentar (Live): pantallas para proyectar, con cronómetro y vídeos; funciona sin conexión |
+
+🇬🇧 **English version:** https://pablomoraga.github.io/codigo-orbita/en/
 
 ## Cómo se genera
 

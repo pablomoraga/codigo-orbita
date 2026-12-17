@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """Ilustraciones vectoriales propias de la web (iconos, EEI, ventana, diagramas)."""
 from datos import BALIZAS, CIRCUITO, ARRIBA, ABAJO, SOL_OMEGA, COLOR_HEX
+LANG = "es"
+def T(es, en): return en if LANG == "en" else es
+COL_EN = {"verde": "green", "rojo": "red", "amarillo": "yellow", "azul": "blue"}
+LUGAR_EN = {"A": "Explora Room", "B": "Museum Attic", "G": "Human Body", "D": "Titanic", "E": "Touch the Sky", "Z": "Observation Tower"}
 
 # ------------------------------------------------------------------ iconos (trazo, 24×24)
 _IC = {
@@ -87,10 +91,10 @@ def ventana():
 
 # ------------------------------------------------------------------ flujo de la misión
 def flujo():
-    pasos = [('BRIEFING', 'Open Lab', 'Alarma, historia', '0–4 min'), ('6 BALIZAS', 'Parque', 'Brújula de radio', '4–26 min'),
-             ('OMEGA', 'Open Lab', '4 cables, 3 pistas', '26–31 min'), ('CONSOLA', 'Open Lab', '7 líneas de código', '31–38 min'),
-             ('EN ÓRBITA', 'Cierre', 'Mensaje y certificado', '38–40 min')]
-    s = '<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fases de la misión">'
+    pasos = [('BRIEFING', 'Open Lab', T('Vídeo, historia', 'Video, story'), '0–4 min'), (T('6 BALIZAS', '6 BEACONS'), T('Parque', 'Park'), T('Brújula de radio', 'Radio compass'), '4–26 min'),
+             ('OMEGA', 'Open Lab', T('4 cables, 3 pistas', '4 cables, 3 clues'), '26–31 min'), (T('CONSOLA', 'CONSOLE'), 'Open Lab', T('7 líneas de código', '7 lines of code'), '31–38 min'),
+             (T('EN ÓRBITA', 'IN ORBIT'), T('Cierre', 'Closing'), T('Mensaje y certificado', 'Message and certificate'), '38–40 min')]
+    s = '<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s"' % T("Fases de la misión", "Mission phases") + '>'
     for i, (t, l, d, m) in enumerate(pasos):
         x = 20 + i * 196
         s += ('<rect x="%d" y="30" width="170" height="120" rx="16" fill="#0b1a3a" stroke="#5aa9ff" stroke-width="1.5"/>'
@@ -123,17 +127,17 @@ def circuito():
         b = BALIZAS[k]; x, y = pts[i]
         s += ('<circle cx="%.1f" cy="%.1f" r="34" fill="#0b1a3a" stroke="#bfe3ff" stroke-width="2"/>'
               '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#e9ecf0">%s</text>'
-              '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#5aa9ff">EQ %d</text>') % (
-                  x, y, x, y + 5, b['griego'], x, y + 22, i + 1)
+              '<text x="%.1f" y="%.1f" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#5aa9ff">%s %d</text>') % (
+                  x, y, x, y + 5, b['griego'], x, y + 22, T('EQ', 'TEAM'), i + 1)
         dx = 1 if x > cx + 5 else (-1 if x < cx - 5 else 0)
         tx = x + dx * 44; ty = y + (-62 if y < cy - 100 else (54 if y > cy + 100 else 4))
         anchor = 'start' if dx > 0 else ('end' if dx < 0 else 'middle')
         s += ('<text x="%.1f" y="%.1f" text-anchor="%s" font-family="monospace" font-size="14" font-weight="800" fill="#fff">%s</text>'
               '<text x="%.1f" y="%.1f" text-anchor="%s" font-family="system-ui,sans-serif" font-size="13" fill="#bfe3ff">%s</text>') % (
-                  tx, ty, anchor, b['nombre'], tx, ty + 17, anchor, b['lugar_corto'])
+                  tx, ty, anchor, b['nombre'], tx, ty + 17, anchor, T(b['lugar_corto'], LUGAR_EN[k]))
     s += ('<circle cx="%d" cy="%d" r="52" fill="#1f63c6" stroke="#bfe3ff" stroke-width="2"/>'
           '<text x="%d" y="%d" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">OPEN LAB</text>'
-          '<text x="%d" y="%d" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#e3eeff">OMEGA · consola</text>') % (cx, cy, cx, cy - 2, cx, cy + 16)
+          '<text x="%d" y="%d" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#e3eeff">%s</text>') % (cx, cy, cx, cy - 2, cx, cy + 16, T('OMEGA · consola', 'OMEGA · console'))
     return s + '</svg>'
 
 # ------------------------------------------------------------------ matrices de LED de la brújula
@@ -146,8 +150,8 @@ def matriz(filas=0, punto=False, apagada=False, titulo='', sub=''):
     return s + '</g>'
 
 def niveles():
-    est = [(0, True, 'Sin señal', 'punto que parpadea'), (1, False, 'Lejos', '1 fila'), (3, False, 'Más cerca', '3 filas'),
-           (5, False, 'Muy cerca', '5 filas'), (5, False, '¡Aquí! ≈ 1 m', 'los 25 LED parpadean')]
+    est = [(0, True, T('Sin señal', 'No signal'), T('punto que parpadea', 'blinking dot')), (1, False, T('Lejos', 'Far'), T('1 fila', '1 row')), (3, False, T('Más cerca', 'Closer'), T('3 filas', '3 rows')),
+           (5, False, T('Muy cerca', 'Very close'), T('5 filas', '5 rows')), (5, False, T('¡Aquí! ≈ 1 m', 'Here! ≈ 1 m'), T('los 25 LED parpadean', 'all 25 LEDs blink'))]
     s = '<svg viewBox="0 0 860 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Niveles del radar de la brújula">'
     for i, (f, p, t, d) in enumerate(est):
         x = 10 + i * 172
@@ -180,9 +184,9 @@ def bornas(solucion=False):
         s += ('<circle cx="%d" cy="%d" r="30" fill="%s" stroke="#1b2230" stroke-width="3"/><circle cx="%d" cy="%d" r="11" fill="#1b2230"/>'
               '<circle cx="%d" cy="%d" r="5" fill="#c9a24a"/>') % (x, y, COLOR_HEX[col], x, y, x, y)
         ty = y - 42 if fila == 'A' else y + 52
-        s += '<text x="%d" y="%d" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#3a4352">%s · %s</text>' % (x, ty, col, pin)
-    s += '<text x="40" y="115" font-family="monospace" font-size="12" font-weight="800" fill="#566174" transform="rotate(-90 40 115)" text-anchor="middle">ARRIBA</text>'
-    s += '<text x="40" y="245" font-family="monospace" font-size="12" font-weight="800" fill="#566174" transform="rotate(-90 40 245)" text-anchor="middle">ABAJO</text>'
+        s += '<text x="%d" y="%d" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#3a4352">%s · %s</text>' % (x, ty, T(col, COL_EN[col]), pin)
+    s += '<text x="40" y="115" font-family="monospace" font-size="12" font-weight="800" fill="#566174" transform="rotate(-90 40 115)" text-anchor="middle">%s</text>' % T('ARRIBA', 'TOP')
+    s += '<text x="40" y="245" font-family="monospace" font-size="12" font-weight="800" fill="#566174" transform="rotate(-90 40 245)" text-anchor="middle">%s</text>' % T('ABAJO', 'BOTTOM')
     return s + '</svg>'
 
 # ------------------------------------------------------------------ cómo detecta OMEGA los cables
@@ -190,7 +194,7 @@ def escaneo():
     s = ('<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cómo detecta OMEGA qué bornas están unidas">'
          '<rect x="20" y="30" width="200" height="240" rx="14" fill="#0b1a3a" stroke="#5aa9ff" stroke-width="1.5"/>'
          '<text x="120" y="60" text-anchor="middle" font-family="monospace" font-weight="800" font-size="15" fill="#fff">micro:bit</text>')
-    filas = [('P1', '0', '#ff6b6b', 'pone 0'), ('P2', '1', '#9fb6dc', 'escucha'), ('P14', '0', '#ff6b6b', 'lee 0 → ¡unida a P1!'), ('P13', '1', '#9fb6dc', 'escucha')]
+    filas = [('P1', '0', '#ff6b6b', T('pone 0', 'sets 0')), ('P2', '1', '#9fb6dc', T('escucha', 'listens')), ('P14', '0', '#ff6b6b', T('lee 0 → ¡unida a P1!', 'reads 0 → linked to P1!')), ('P13', '1', '#9fb6dc', T('escucha', 'listens'))]
     for i, (p, v, c, t) in enumerate(filas):
         y = 100 + i * 45
         s += ('<text x="45" y="%d" font-family="monospace" font-size="15" font-weight="700" fill="#bfe3ff">%s</text>'
@@ -200,8 +204,8 @@ def escaneo():
               '<text x="560" y="%d" font-family="system-ui,sans-serif" font-size="14" fill="#e3eeff">%s</text>') % (
                   y, p, y - 18, c, y, v, y - 5, y - 5, y - 5, ['#1f9d55', '#d7263d', '#1e6fd9', '#f2c200'][i], y, t)
     s += '<path d="M455 95 C515 95 515 185 455 185" fill="none" stroke="#5aa9ff" stroke-width="4" stroke-linecap="round"/>'
-    s += '<text x="508" y="145" font-family="monospace" font-size="12" fill="#5aa9ff">cable</text>'
-    s += '<text x="380" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9fb6dc">Los pines que escuchan tienen su resistencia interna a 1. Ningún pin se pone a 1: no hay cortocircuito posible.</text>'
+    s += '<text x="508" y="145" font-family="monospace" font-size="12" fill="#5aa9ff">%s</text>' % T('cable', 'wire')
+    s += '<text x="380" y="292" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9fb6dc">%s</text>' % T('Los pines que escuchan tienen su resistencia interna a 1. Ningún pin se pone a 1: no hay cortocircuito posible.', 'Listening pins use their internal pull-up (reading 1). No pin is ever set to 1, so a short circuit is impossible.')
     return s + '</svg>'
 
 # ------------------------------------------------------------------ conexiones de la baliza
@@ -210,31 +214,31 @@ def conexiones_baliza():
             '<rect x="250" y="70" width="260" height="200" rx="12" fill="#14181f" stroke="#6b7787" stroke-width="2"/>'
             '<text x="380" y="98" text-anchor="middle" font-family="monospace" font-weight="800" font-size="14" fill="#e9ecf0">Shield Keyestudio</text>'
             '<rect x="300" y="118" width="160" height="70" rx="8" fill="#0b1a3a" stroke="#5aa9ff"/><text x="380" y="158" text-anchor="middle" font-family="monospace" font-weight="800" font-size="15" fill="#fff">micro:bit V2</text>'
-            '<text x="380" y="214" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd27a">puente V2 → 5V</text>'
+            '<text x="380" y="214" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd27a">' + T('puente V2 → 5V', 'V2 jumper → 5V') + '</text>'
             '<rect x="268" y="232" width="62" height="24" rx="4" fill="#2a3140" stroke="#5aa9ff"/><text x="299" y="249" text-anchor="middle" font-family="monospace" font-size="12" fill="#bfe3ff">IIC</text>'
             '<rect x="430" y="232" width="62" height="24" rx="4" fill="#2a3140" stroke="#ff8a3d"/><text x="461" y="249" text-anchor="middle" font-family="monospace" font-size="12" fill="#ffd0b0">pin 1</text>'
             # LCD
             '<rect x="20" y="40" width="190" height="88" rx="8" fill="#1d4f2a" stroke="#0e2b16" stroke-width="2"/>'
             '<rect x="34" y="56" width="162" height="48" rx="3" fill="#1b3f9e"/>'
-            '<text x="42" y="76" font-family="monospace" font-weight="700" font-size="13" fill="#e8f2ff">ORDEN: IMPULSO</text><text x="42" y="96" font-family="monospace" font-weight="700" font-size="13" fill="#e8f2ff">NUMERO: 3</text>'
+            '<text x="42" y="76" font-family="monospace" font-weight="700" font-size="13" fill="#e8f2ff">ORDEN: ???????</text><text x="42" y="96" font-family="monospace" font-weight="700" font-size="13" fill="#e8f2ff">NUMERO: ??</text>'
             '<text x="115" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">LCD 1602 I2C (HW-61)</text>'
-            '<text x="115" y="166" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#9fb6dc">dirección 39 (0x27) · o 63 (0x3F)</text>'
+            '<text x="115" y="166" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#9fb6dc">' + T('dirección 39 (0x27) · o 63 (0x3F)', 'address 39 (0x27) · or 63 (0x3F)') + '</text>'
             '<path d="M115 175 V290 H299 V256" fill="none" stroke="#5aa9ff" stroke-width="3"/>'
             '<text x="120" y="210" font-family="monospace" font-size="12" fill="#bfe3ff">SDA → 20</text><text x="120" y="228" font-family="monospace" font-size="12" fill="#bfe3ff">SCL → 19</text>'
             '<text x="120" y="246" font-family="monospace" font-size="12" fill="#bfe3ff">VCC → V2</text><text x="120" y="264" font-family="monospace" font-size="12" fill="#bfe3ff">GND → G</text>'
             # arcade
             '<circle cx="660" cy="100" r="46" fill="#d7263d" stroke="#5a0f1b" stroke-width="5"/><circle cx="660" cy="100" r="30" fill="#ff5a6a"/>'
-            '<text x="660" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">Pulsador arcade</text>'
+            '<text x="660" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">' + T('Pulsador arcade', 'Arcade button') + '</text>'
             '<path d="M660 182 V300 H461 V256" fill="none" stroke="#ff8a3d" stroke-width="3"/>'
             '<text x="580" y="222" font-family="monospace" font-size="12" fill="#ffd0b0">COM → S</text><text x="580" y="240" font-family="monospace" font-size="12" fill="#ffd0b0">NO → G</text>'
-            '<text x="580" y="258" font-family="monospace" font-size="12" fill="#9fb6dc">NC: sin usar</text>'
-            '<text x="380" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9fb6dc">Alimentación: batería USB (con modo de baja corriente)</text>'
+            '<text x="580" y="258" font-family="monospace" font-size="12" fill="#9fb6dc">' + T('NC: sin usar', 'NC: unused') + '</text>'
+            '<text x="380" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#9fb6dc">' + T('Alimentación: batería USB (con modo de baja corriente)', 'Power: USB power bank (with low-current mode)') + '</text>'
             '</svg>')
 
 # ------------------------------------------------------------------ cronograma
 def cronograma():
-    tramos = [(0, 4, 'Briefing', '#5aa9ff'), (4, 26, '6 balizas por el Parque', '#1f63c6'), (26, 31, 'OMEGA', '#7a5cf0'),
-              (31, 38, 'Consola', '#1f9d6b'), (38, 40, 'Cierre', '#d98a00')]
+    tramos = [(0, 4, 'Briefing', '#5aa9ff'), (4, 26, T('6 balizas por el Parque', '6 beacons around the Park'), '#1f63c6'), (26, 31, 'OMEGA', '#7a5cf0'),
+              (31, 38, T('Consola', 'Console'), '#1f9d6b'), (38, 40, T('Cierre', 'Closing'), '#d98a00')]
     k = 920 / 40
     s = '<svg viewBox="0 0 960 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cronograma de 40 minutos">'
     for a, b, t, c in tramos:
@@ -252,12 +256,12 @@ def cronograma():
 def radio():
     return ('<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mensajes de radio entre balizas, brújulas y base">'
             + ''.join('<rect x="%d" y="20" width="170" height="52" rx="12" fill="#0b1a3a" stroke="#5aa9ff"/><text x="%d" y="52" text-anchor="middle" font-family="monospace" font-weight="800" font-size="15" fill="#fff">%s</text>' % (x, x + 85, t)
-                      for x, t in ((20, 'BALIZA'), (295, 'BRÚJULA'), (570, 'BASE (MB-16)')))
+                      for x, t in ((20, T('BALIZA', 'BEACON')), (295, T('BRÚJULA', 'COMPASS')), (570, 'BASE (MB-16)')))
             + '<line x1="105" y1="72" x2="105" y2="235" stroke="#6b7787" stroke-dasharray="4 4"/><line x1="380" y1="72" x2="380" y2="235" stroke="#6b7787" stroke-dasharray="4 4"/><line x1="655" y1="72" x2="655" y2="235" stroke="#6b7787" stroke-dasharray="4 4"/>'
-            '<path d="M105 105H372m-8-6 8 6-8 6" fill="none" stroke="#5aa9ff" stroke-width="2.5"/><text x="240" y="98" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">B:A  · latido cada segundo</text>'
-            '<path d="M105 150H372m-8-6 8 6-8 6" fill="none" stroke="#1f9d6b" stroke-width="2.5"/><text x="240" y="143" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">C:A:IMPULSO:3 · al pulsar</text>'
+            '<path d="M105 105H372m-8-6 8 6-8 6" fill="none" stroke="#5aa9ff" stroke-width="2.5"/><text x="240" y="98" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">' + T('B:A  · latido cada segundo', 'B:A  · heartbeat every second') + '</text>'
+            '<path d="M105 150H372m-8-6 8 6-8 6" fill="none" stroke="#1f9d6b" stroke-width="2.5"/><text x="240" y="143" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">' + T('C:A:&lt;orden&gt;:&lt;nº&gt; · al pulsar', 'C:A:&lt;order&gt;:&lt;no.&gt; · on press') + '</text>'
             '<path d="M655 195H388m8-6-8 6 8 6" fill="none" stroke="#d98a00" stroke-width="2.5"/><text x="520" y="188" text-anchor="middle" font-family="monospace" font-size="13" fill="#0b1a3a">OK:3 · M:3:texto</text>'
-            '<text x="520" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#566174">solo reacciona la brújula del equipo 3</text>'
+            '<text x="520" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" fill="#566174">' + T('solo reacciona la brújula del equipo 3', 'only team 3\'s compass reacts') + '</text>'
             '</svg>')
 
 # ------------------------------------------------------------------ ilustraciones de las piezas (dibujadas a partir de las fotos)
@@ -308,7 +312,7 @@ def ilus_baliza():
     s += '<path d="M270 175 L450 120 L440 245 L270 300z" fill="#a9b1bc" stroke="#6b7787" stroke-width="3"/>'
     # pantalla en el frente
     s += '<g transform="matrix(1 .24 0 1 108 182)"><rect width="140" height="56" rx="6" fill="#0c1f52"/><rect x="8" y="8" width="124" height="40" rx="3" fill="#1b3f9e"/>'
-    s += '<text x="14" y="25" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">ORDEN: IMPULSO</text><text x="14" y="42" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">NUMERO: 3</text></g>'
+    s += '<text x="14" y="25" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">ORDEN: ???????</text><text x="14" y="42" font-family="monospace" font-weight="700" font-size="11.5" fill="#e8f2ff">NUMERO: ??</text></g>'
     # placa
     s += '<g transform="matrix(1 -.3 0 1 300 220)"><rect width="110" height="34" rx="6" fill="#0b1a3a"/><text x="55" y="23" text-anchor="middle" font-family="monospace" font-weight="800" font-size="15" fill="#fff" letter-spacing="2">α ALFA</text></g>'
     # pulsador arcade en la tapa

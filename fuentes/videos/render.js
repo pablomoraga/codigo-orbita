@@ -1,8 +1,8 @@
 const {chromium}=require('playwright');const {spawn}=require('child_process');const fs=require('fs');
-const [page,key,pref]=process.argv.slice(2);const plan=JSON.parse(fs.readFileSync('plan.json'))[key];
+const [page,key,pref,lang]=process.argv.slice(2);const plan=JSON.parse(fs.readFileSync('plan.json'))[key];
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
 const p=await b.newPage({viewport:{width:1920,height:1080}});
-await p.goto('http://localhost:8765/'+page);await p.waitForFunction(()=>window.ready);await p.evaluate(k=>window.KN=k,plan.kn);
+await p.goto('http://localhost:8765/'+page+'?lang='+(lang||'es'));await p.waitForFunction(()=>window.ready);await p.evaluate(k=>window.KN=k,plan.kn);
 const T=plan.kn[plan.kn.length-1][0];const cuts=[0,...plan.kn.slice(2,-1).filter((x,i)=>i%2==0).map(x=>x[0]),T];
 const FPS=30;
 for(let i=0;i<cuts.length-1;i++){const a=cuts[i],z=cuts[i+1];
