@@ -28,6 +28,7 @@ _IC = {
  'material': '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
  'equipo': '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 8-2.5"/>',
  'mapa': '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ 'enchufe': '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>',
  'globo': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
 }
 def icon(name, size=22):
@@ -136,7 +137,7 @@ def circuito():
               '<text x="%.1f" y="%.1f" text-anchor="%s" font-family="system-ui,sans-serif" font-size="13" fill="#bfe3ff">%s</text>') % (
                   tx, ty, anchor, b['nombre'], tx, ty + 17, anchor, T(b['lugar_corto'], LUGAR_EN[k]))
     s += ('<circle cx="%d" cy="%d" r="52" fill="#1f63c6" stroke="#bfe3ff" stroke-width="2"/>'
-          '<text x="%d" y="%d" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">OPEN LAB</text>'
+          '<text x="%d" y="%d" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#fff">BASE</text>'
           '<text x="%d" y="%d" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#e3eeff">%s</text>') % (cx, cy, cx, cy - 2, cx, cy + 16, T('OMEGA · consola', 'OMEGA · console'))
     return s + '</svg>'
 
@@ -355,3 +356,22 @@ def ilus_tapa():
     s += '<text x="260" y="222" text-anchor="middle" font-family="Impact,\'Arial Black\',system-ui,sans-serif" font-weight="900" font-size="104" fill="#111722" letter-spacing="-3">CRG</text>'
     s += '<text x="260" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="13" fill="#111722" letter-spacing="3">CLUB ROBÓTICA GRANADA</text>'
     return s + '</svg>'
+
+def ilus_codigo():
+    """Consola con las 7 líneas del programa (sin desvelar la solución)."""
+    s = '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s">' % T('Ilustración de la consola con el programa', 'Illustration of the console with the program') + _FONDO % ('c', 'c')
+    s += '<rect x="60" y="34" width="400" height="250" rx="16" fill="#0a1530" stroke="#5aa9ff" stroke-width="3"/>'
+    s += '<rect x="60" y="34" width="400" height="34" rx="16" fill="#12306b"/><rect x="60" y="54" width="400" height="14" fill="#12306b"/>'
+    s += ''.join('<circle cx="%d" cy="51" r="6" fill="%s"/>' % (x, c) for x, c in ((84, '#ff5f57'), (104, '#febc2e'), (124, '#28c840')))
+    s += '<text x="300" y="57" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#bfe3ff">%s</text>' % T('CONTROL DE MISIÓN', 'MISSION CONTROL')
+    for i in range(7):
+        y = 94 + i * 25
+        s += '<text x="82" y="%d" font-family="monospace" font-size="15" fill="#5a6f94">%d</text>' % (y, i + 1)
+        s += '<text x="108" y="%d" font-family="monospace" font-weight="700" font-size="17" fill="#d8e8ff">eei.<tspan fill="#7cc4ff">???????</tspan>(<tspan fill="#9ff0c9">??</tspan>);</text>' % y
+    s += '<rect x="310" y="240" width="130" height="32" rx="8" fill="#1f63c6"/><text x="375" y="261" text-anchor="middle" font-family="monospace" font-weight="800" font-size="13" fill="#fff">%s</text>' % T('▶ TRANSMITIR', '▶ TRANSMIT')
+    s += '<path d="M470 40 l20 -14 M470 60 l26 0 M470 80 l20 14" stroke="#5aa9ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>'
+    return s + '</svg>'
+
+def ruta_chips(orden):
+    """Fila de círculos con las letras griegas de una ruta."""
+    return ''.join('<span class="rc%s">%s</span>' % (' ini' if i == 0 else '', BALIZAS[k]['griego']) for i, k in enumerate(orden))
