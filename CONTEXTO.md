@@ -59,7 +59,7 @@ Esos archivos están en el paquete privado del Club (no en `generador/estaticos/
 `build.py` genera `manifest.webmanifest` y `sw.js`. En Presentar, el botón «Sin conexión» guarda los vídeos en caché.
 
 ## Pendiente
-- Voces actuales: Kokoro TTS (ef_dora en español, bf_emma en inglés), ver `fuentes/videos/voces_kokoro.py`.
+- Voces actuales: español con Microsoft Edge TTS «es-ES-XimenaNeural» (acento de España, `fuentes/videos/voces_edge.py`); inglés con Kokoro TTS bf_emma (`fuentes/videos/voces_kokoro.py`).
 - Probar OMEGA físicamente con los cables de la solución.
 - Calibrar la radio en el museo (a 1 m de cada baliza, tocar el logo de la brújula).
 - Decidir si la licencia de esta web (CC BY-NC 4.0) debe igualarse a la de la web principal (CC BY-NC-ND 4.0).

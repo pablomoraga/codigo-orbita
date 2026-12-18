@@ -82,7 +82,7 @@ pagina('mision.html',
  '<span class="chip">Parque de las Ciencias · Open Lab</span></div>' % (icon('reloj', 14), DURACION, MAX_EQUIPOS)
  + h2('Vídeo de inicio: la transmisión')
  + P('Para arrancar el taller, el monitor anuncia que la actividad prevista no se va a poder hacer: la tripulación de la Estación Espacial acaba de enviar un mensaje urgente. Entonces se proyecta este vídeo (1 min).')
- + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-transmision.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-transmision.mp4" type="video/mp4"></video><figcaption>Transmisión de emergencia desde la EEI. <a href="%s06_Videos/codigo-orbita-transmision.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
+ + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-transmision.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-transmision.mp4?v=2" type="video/mp4"></video><figcaption>Transmisión de emergencia desde la EEI. <a href="%s06_Videos/codigo-orbita-transmision.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
  + caja('idea', P('Frase para presentarlo: <i>«Teníamos preparado otro taller, pero no va a poder ser: la tripulación de la Estación Espacial Internacional nos ha enviado un mensaje urgente. Escuchad…»</i> '
                   'El mensaje lo firma la tripulación, sin nombre: mejor no atribuirlo a un astronauta real.'))
  + h2('La historia')
@@ -111,8 +111,8 @@ pagina('mision.html',
    '<div>%s<h3>La EEI</h3><p>Cada baliza trae un dato real del espacio: altura, velocidad, ejercicio de los astronautas, trajes…</p></div></div>' % (
        icon('antena', 26), icon('consola', 26), icon('chip', 26), icon('globo', 26))
  + h2('Vídeo de cierre: misión cumplida')
- + P('Cuando el último equipo ha devuelto la EEI a su órbita en la consola, se proyecta el vídeo de cierre (47 s): la estación confirma el programa, recupera altitud y la tripulación da las gracias al equipo de rescate.')
- + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-mision-cumplida.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-mision-cumplida.mp4" type="video/mp4"></video><figcaption>Enlace restablecido: misión cumplida. <a href="%s06_Videos/codigo-orbita-mision-cumplida.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
+ + P('Cuando el último equipo ha devuelto la EEI a su órbita en la consola, se proyecta el vídeo de cierre (49 s): la estación confirma el programa, recupera altitud y la tripulación da las gracias al equipo de rescate.')
+ + '<figure class="lamina oscura"><video controls preload="none" playsinline poster="img/videos/poster-mision-cumplida.jpg" style="width:100%%;border-radius:10px;display:block"><source src="%s06_Videos/codigo-orbita-mision-cumplida.mp4?v=2" type="video/mp4"></video><figcaption>Enlace restablecido: misión cumplida. <a href="%s06_Videos/codigo-orbita-mision-cumplida.mp4" download>Descargar el vídeo</a></figcaption></figure>' % (DL, DL)
  + caja('sabias', P('La EEI vuela a unos 400 km de altura y a unos 28 000 km/h: por eso da unas 16 vueltas a la Tierra cada día. '
                     'Esos números reales son precisamente algunos de los fragmentos del programa (ALTITUD, VELOCIDAD, VUELTAS).'))
 )
@@ -433,7 +433,7 @@ pagina('descargas.html',
  + h2('Infografías')
  + '<div class="galeria">' + fig('img/docs/codigo-orbita-infografia.jpg', 'Infografía del taller', 'Infografía de presentación.') + fig('img/docs/codigo-orbita-ficha-tecnica.jpg', 'Ficha técnica', 'Ficha técnica: conexiones, pines, radio, numeración y rutas.') + '</div>'
  + h2('Vídeos')
- + '<div class="descargas">' + dl(DL + '06_Videos/codigo-orbita-transmision.mp4', 'Vídeo de inicio: la transmisión', '1 min · 1280×720') + dl(DL + '06_Videos/codigo-orbita-mision-cumplida.mp4', 'Vídeo de cierre: misión cumplida', '47 s · 1280×720') + '</div>'
+ + '<div class="descargas">' + dl(DL + '06_Videos/codigo-orbita-transmision.mp4', 'Vídeo de inicio: la transmisión', '1 min · 1280×720') + dl(DL + '06_Videos/codigo-orbita-mision-cumplida.mp4', 'Vídeo de cierre: misión cumplida', '49 s · 1280×720') + '</div>'
  + h2('Consola')
  + '<div class="descargas">' + dl(DL + '03_Simulador/codigo-orbita-simulador.html', 'Consola de Control de Misión', 'Funciona sin Internet · Chrome o Edge') + '</div>'
  + h2('Programas micro:bit')
@@ -483,7 +483,7 @@ OFFLINE_JS = (';const VIDS=[...document.querySelectorAll("video source")].map(x=
 def presentar():
     rutas=''.join('<div class="eq"><b>Equipo %d</b><span class="rr">%s</span></div>' % (q, svg.ruta_chips(ruta(q))) for q in range(1, MAX_EQUIPOS + 1))
     pistas=''.join('<li>%s</li>' % e(x) for x in PISTAS_OMEGA)
-    vid=lambda f,pos: '<video controls preload="metadata" playsinline poster="img/videos/%s"><source src="%s06_Videos/%s" type="video/mp4"></video>' % (pos, DL, f)
+    vid=lambda f,pos: '<video controls preload="metadata" playsinline poster="img/videos/%s"><source src="%s06_Videos/%s?v=2" type="video/mp4"></video>' % (pos, DL, f)
     S=[
      ('Inicio', '<div class="cols"><div><p class="kk">ESERO Spain · Club Robótica Granada</p><h1>Código <em>Órbita</em></h1><p class="tg">&gt; eei.estado = <span class="rojo">"FUERA DE ÓRBITA"</span></p><p class="big">Bienvenidos, equipos de rescate. En unos segundos empezamos…</p></div><div class="art">%s</div></div>' % svg.ventana()),
      ('Transmisión', '<p class="kk">⚠ Mensaje urgente</p><h2>Transmisión entrante desde la EEI</h2>' + vid('codigo-orbita-transmision.mp4','poster-transmision.jpg')),
