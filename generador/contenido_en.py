@@ -22,6 +22,7 @@ BAL_EN = {
            transmision='“This fragment is next to the highest point in the Park: a 50-metre tower with views of Sierra Nevada. Antennas are placed high up to reach far, but there is no need to go up: the beacon is near the tower.”',
            dato='The ISS flies about 8,000 times higher than this tower.'),
 }
+MANUAL_EN = ['No power, nothing works: first, charge the solar panels to the maximum.', 'Before speeding up, point the station along its path.', 'With the station well pointed, the engines are switched on.', 'The push of the engines lifts it up to the height of its orbit.', 'Once up there, adjust how fast it goes so it does not fall again.', 'Check the orbit is good by counting the laps it will make around the Earth each day.', 'Finally, restore communication with the Earth.']
 PISTAS_EN = ['No wire joins two terminals of the same colour.', 'The top red one looks for the colour of the Sun.', 'The top blue one looks for the colour of Mars.']
 
 SECCIONES_EN = [
@@ -100,9 +101,16 @@ PRES_MAP = [
   '<button id="cMenos">− 1 min</button><button id="cStart">▶ Start</button><button id="cReset">↺ Reset</button><button id="cMas">+ 1 min</button>'),
  ('De vuelta a la base</p><h2>Estación OMEGA: reparad la antena</h2>', 'Back at the base</p><h2>OMEGA station: repair the antenna</h2>'),
  ('Unid cada borna de <b>arriba</b> con una de <b>abajo</b> usando los 4 cables.', 'Connect each <b>top</b> terminal to a <b>bottom</b> one using the 4 wires.'),
+ ('data-t="Manual"', 'data-t="Flight manual"'), ('title="Manual"', 'title="Flight manual"'),
+ ('Lo más importante del cuaderno · página 4</p><h2>El orden lo da el manual de vuelo</h2>', 'The most important part of the notebook · page 4</p><h2>The flight manual sets the order</h2>'),
+ ('MANUAL DE VUELO · ORDEN DE EJECUCIÓN', 'FLIGHT MANUAL · ORDER OF EXECUTION'),
+ ('alt="Página 4 del cuaderno: manual de vuelo y programa de rescate"><small>Página 4 del cuaderno: manual de vuelo (izquierda) y programa (derecha)</small>', 'alt="Notebook page 4: flight manual and rescue program"><small>Notebook page 4: flight manual (left) and program (right), in Spanish</small>'),
+ ('<li><b>Cada equipo recoge los fragmentos en un orden distinto</b>, según su recorrido. ¡No pasa nada!</li><li><b>Leed cada paso del manual</b> y buscad qué fragmento encaja en él.</li><li><b>Escribidlo en esa línea</b> del programa y después copiadlo igual en la consola.</li>',
+  '<li><b>Each team collects the fragments in a different order</b>, depending on its route. That’s fine!</li><li><b>Read each step of the manual</b> and find which fragment fits it.</li><li><b>Write it on that line</b> of the program, then copy it exactly into the console.</li>'),
+ ('⚠ No es el orden en que encontrasteis las balizas. Todos los equipos acaban con el mismo programa.', '⚠ It is not the order in which you found the beacons. Every team ends up with the same program.'),
  ('data-t="Consola"', 'data-t="Console"'), ('title="Consola"', 'title="Console"'),
- ('Control de Misión</p><h2>Escribid el programa y transmitidlo</h2><ul class="big"><li>Escribid vuestro nombre y número de equipo.</li><li>Poned las 7 órdenes en el orden del <b>manual de vuelo</b> (página 4 del cuaderno).</li><li>Pulsad <b>Compilar y transmitir</b>. Si algo falla, la consola os dice qué línea revisar.</li></ul>',
-  'Mission Control</p><h2>Type the program and transmit it</h2><ul class="big"><li>Type your team name and team number.</li><li>Put the 7 orders in the order of the <b>flight manual</b> (page 4 of the notebook).</li><li>Press <b>Compilar y transmitir</b> (compile and transmit). If something fails, the console tells you which line to check.</li></ul>'),
+ ('Control de Misión</p><h2>Escribid el programa y transmitidlo</h2><ul class="big"><li>Escribid vuestro nombre y número de equipo.</li><li>Poned las 7 órdenes en el orden del <b>manual de vuelo</b> (página 4 del cuaderno), <b>no</b> en el orden en que encontrasteis las balizas.</li><li>Pulsad <b>Compilar y transmitir</b>. Si algo falla, la consola os dice qué línea revisar.</li></ul>',
+  'Mission Control</p><h2>Type the program and transmit it</h2><ul class="big"><li>Type your team name and team number.</li><li>Put the 7 orders in the order of the <b>flight manual</b> (page 4 of the notebook), <b>not</b> in the order you found the beacons.</li><li>Press <b>Compilar y transmitir</b> (compile and transmit). If something fails, the console tells you which line to check.</li></ul>'),
  ('>Abrir la consola</a>', '>Open the console</a>'),
  ('data-t="Cierre"', 'data-t="Closing"'), ('title="Cierre"', 'title="Closing"'),
  ('✔ Enlace restablecido</p><h2>Mensaje de la tripulación</h2>', '✔ Link restored</p><h2>Message from the crew</h2>'),
