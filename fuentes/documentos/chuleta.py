@@ -50,7 +50,7 @@ def pagina1():
     filas = []
     for paso, nombre, orden, num in sol:
         if nombre == "OMEGA":
-            lugar, mb = "Open Lab · estaciones OMEGA 1 y 2", "MB-07 / MB-08"
+            lugar, mb = "Base · estaciones OMEGA 1 y 2", "MB-07 / MB-08"
         else:
             b = next(v for v in D.BALIZAS.values() if v["nombre"] == nombre)
             lugar, mb = b["lugar"], b["mb"]
@@ -62,7 +62,8 @@ def pagina1():
     arr = "".join(f'<tr><td>{dot(c)}{c} (arriba)</td><td class="m">{pin}</td><td>→ {dot(D.SOL_OMEGA[c])}<b>{D.SOL_OMEGA[c]}</b> (abajo)</td>'
                   f'<td class="m">{dict(D.ABAJO)[D.SOL_OMEGA[c]]}</td></tr>' for c, pin in D.ARRIBA)
     return f'''<div class="pg"><div class="hdr"><b>{D.TITULO} · CHULETA DEL MONITOR</b><span>NO ENSEÑAR A LOS EQUIPOS</span></div>
-<h2><i>1</i> SOLUCIÓN COMPLETA (ORDEN DEL MANUAL DE VUELO)</h2>
+<h2><i>1</i> SOLUCIÓN COMPLETA · MISMO ORDEN PARA LOS 6 EQUIPOS</h2>
+<div class="box" style="margin:0 0 1.6mm"><b>El orden del programa NO depende del equipo ni de su recorrido:</b> todos los equipos escriben en la consola estas 7 líneas en este orden exacto (el del manual de vuelo de la pág. 4 del cuaderno). Si cambian el orden, la consola marca error en las líneas descolocadas.</div>
 <table><tr><th>Paso</th><th>Baliza</th><th>Dónde está</th><th>Orden</th><th>Nº</th><th>micro:bit</th></tr>{"".join(filas)}</table>
 <div class="g3" style="margin-top:2.6mm"><div class="code">{codigo}</div>
 <div class="box"><b>La consola también acepta:</b> VELOCIDAD 28 000 o 27 600, y las órdenes con tilde (ENERGÍA). Avisa de cada error línea a línea; desde el 2.º intento ofrece «Pedir ayuda a Control».<br><b>Si una baliza falla:</b> dicta su orden y su número desde esta tabla. Nadie se queda sin final.</div></div>
